@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHIẾU ÔN TẬP CUỐI HỌC KÌ I – HÓA HỌC 12 (NĂM HỌC 2026 – 2027) – THPT LONG THỚI</title>
+<style>
+:root {
+  --bg: #F4F7FB;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #E2E8F0;
+
+  --t1: #0D9488; --t1-bg: #CCFBF1; --t1-soft: #F0FDFA;
+  --t2: #2563EB; --t2-bg: #DBEAFE; --t2-soft: #EFF6FF;
+  --t3: #EA580C; --t3-bg: #FFEDD5; --t3-soft: #FFF7ED;
+  --t4: #7C3AED; --t4-bg: #EDE9FE; --t4-soft: #F5F3FF;
+
+  --ok: #10B981; --ok-bg: #ECFDF5; --ok-bd: #6EE7B7; --ok-txt: #065F46;
+  --err: #EF4444; --err-bg: #FEF2F2; --err-bd: #FCA5A5; --err-txt: #991B1B;
+  --exp-bg: #FFFBEB; --exp-bd: #F59E0B; --exp-txt: #B45309;
+  --indigo: #4F46E5; --indigo-bg: #EEF2FF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-bottom: 64px;
+}
+sub, sup { font-size: 0.72em; line-height: 0; }
+.container { width: 100%; max-width: 1020px; margin: 0 auto; padding: 0 16px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0D9488 0%, #2563EB 55%, #7C3AED 100%);
+  color: #fff;
+  padding: 20px 0;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+}
+.hero-badge {
+  display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px;
+  border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 6px;
+}
+.hero h1 { font-size: clamp(18px, 2.8vw, 24px); font-weight: 800; line-height: 1.3; }
+.hero p { font-size: 13.5px; opacity: 0.92; margin-top: 4px; }
+
+/* STICKY HEADER */
+.sticky-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 12px rgba(15,23,42,0.06);
+  padding: 10px 0;
+}
+.bar-stack { display: flex; flex-direction: column; gap: 9px; }
+.bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bar-brand { font-size: 14px; font-weight: 800; color: #0F172A; display: flex; align-items: center; gap: 6px; }
+.stu-inputs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; justify-content: flex-end; }
+.inp {
+  padding: 7px 11px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 13.5px; background: #F8FAFC; color: var(--text); outline: none; font-family: inherit;
+}
+.inp:focus { border-color: var(--t2); background: #fff; }
+.inp-name { flex: 2 1 160px; max-width: 240px; }
+.inp-cls { flex: 1 1 84px; max-width: 115px; }
+
+/* TIMER BAR */
+.timer-wrap {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  background: #F8FAFC; border: 1.5px solid var(--border); border-radius: 12px; padding: 5px 9px;
+}
+.timer-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px; font-weight: 800; color: #0F172A; min-width: 56px; text-align: center;
+  padding: 2px 6px; border-radius: 8px; background: #fff; border: 1px solid var(--border);
+}
+.timer-wrap.warn { background: #FFF7ED; border-color: #FB923C; animation: pulseWarn 1.2s infinite; }
+.timer-wrap.warn .timer-display { color: #DC2626; border-color: #FCA5A5; background: #FEF2F2; }
+@keyframes pulseWarn {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.28); }
+  50% { box-shadow: 0 0 0 5px rgba(239,68,68,0.08); }
+}
+.t-btn {
+  padding: 4px 8px; border-radius: 8px; border: 1px solid #CBD5E1; background: #fff;
+  color: #334155; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.t-btn.active { background: #0F172A; color: #fff; border-color: #0F172A; }
+.t-presets { display: none; align-items: center; gap: 4px; flex-wrap: wrap; }
+.t-presets.show { display: inline-flex; }
+.t-custom { width: 52px; padding: 3px 6px; border-radius: 7px; border: 1px solid #CBD5E1; font-size: 12px; font-family: inherit; text-align: center; }
+
+/* STATS & ACTIONS */
+.stats-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px;
+  border-radius: 10px; font-size: 12.5px; font-weight: 700; border: 1.5px solid transparent;
+}
+.pill-done { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+.pill-ok { background: var(--ok-bg); color: var(--ok-txt); border-color: var(--ok-bd); }
+.pill-wrong {
+  background: var(--err-bg); color: var(--err-txt); border: 1.5px solid var(--err-bd);
+  cursor: pointer; font-family: inherit; transition: all 0.16s;
+}
+.pill-wrong:hover { background: #FEE2E2; }
+.pill-wrong.has-err { border-color: var(--err); box-shadow: 0 0 0 3px rgba(239,68,68,0.16); }
+.pill-score { background: var(--indigo); color: #fff; }
+.wrong-tag { background: var(--err); color: #fff; font-size: 10.5px; padding: 1px 6px; border-radius: 6px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 6px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+  border: 1.5px solid transparent; cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-shuffle { background: var(--indigo-bg); color: var(--indigo); border-color: #C7D2FE; }
+.btn-shuffle:hover { background: #E0E7FF; }
+.btn-reset { background: #F8FAFC; color: #475569; border-color: #CBD5E1; }
+.btn-reset:hover { background: #E2E8F0; color: #0F172A; }
+.btn-dark { background: #0F172A; color: #fff; }
+
+/* TABS */
+.tabs-bar {
+  margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;
+}
+.tab-btn {
+  padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: #fff; color: #334155; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all 0.16s;
+}
+.tab-btn:hover { background: #F8FAFC; }
+.tab-btn.active-all { background: #0F172A; color: #fff; border-color: #0F172A; }
+.tab-btn.active-t1 { background: var(--t1); color: #fff; border-color: var(--t1); }
+.tab-btn.active-t2 { background: var(--t2); color: #fff; border-color: var(--t2); }
+.tab-btn.active-t3 { background: var(--t3); color: #fff; border-color: var(--t3); }
+.tab-btn.active-t4 { background: var(--t4); color: #fff; border-color: var(--t4); }
+
+/* COLLAPSIBLE SUMMARY NOTE */
+.note-box {
+  margin-top: 14px; background: #fff; border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+}
+.note-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; background: #F8FAFC; border: none; cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: 800; color: #0F172A; text-align: left;
+}
+.note-body { padding: 14px 18px; border-top: 1px solid var(--border); font-size: 14px; display: none; }
+.note-body.open { display: block; }
+.note-body ul { margin-left: 18px; }
+.note-body li { margin-bottom: 5px; }
+
+/* RETRY BANNER */
+.retry-banner {
+  margin-top: 14px; padding: 14px 18px; border-radius: 14px;
+  background: var(--err-bg); border: 1.5px solid var(--err-bd);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.retry-banner h3 { font-size: 15px; font-weight: 800; color: var(--err-txt); }
+.retry-banner p { font-size: 13px; color: #7F1D1D; margin-top: 2px; }
+
+/* SECTION HEADINGS */
+.sec-banner {
+  margin-top: 18px; padding: 12px 16px; border-radius: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  font-weight: 800; font-size: 15px;
+}
+.sec-banner.t1 { background: var(--t1-soft); border: 1px solid #99F6E4; color: #0F766E; }
+.sec-banner.t2 { background: var(--t2-soft); border: 1px solid #BFDBFE; color: #1D4ED8; }
+.sec-banner.t3 { background: var(--t3-soft); border: 1px solid #FED7AA; color: #C2410C; }
+.sec-banner.t4 { background: var(--t4-soft); border: 1px solid #DDD6FE; color: #6D28D9; }
+
+/* QUESTION CARDS (NO THICK TOP BORDER) */
+.quiz-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.q-card {
+  background: var(--card); border-radius: 16px; border: 1px solid var(--border);
+  padding: 18px 20px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+.q-head { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 13px; }
+.q-badge {
+  padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+  white-space: nowrap; flex-shrink: 0;
+}
+.q-badge.t1 { background: var(--t1-bg); color: #0F766E; }
+.q-badge.t2 { background: var(--t2-bg); color: #1D4ED8; }
+.q-badge.t3 { background: var(--t3-bg); color: #C2410C; }
+.q-badge.t4 { background: var(--t4-bg); color: #6D28D9; }
+.q-text { font-size: 15px; font-weight: 700; color: #0F172A; line-height: 1.5; padding-top: 1px; }
+
+/* SVG MEDIA BOX */
+.svg-box {
+  margin: 10px 0 15px; padding: 12px; border-radius: 12px;
+  background: #F8FAFC; border: 1px solid var(--border); overflow-x: auto; text-align: center;
+}
+.svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.svg-cap { font-size: 12px; color: var(--muted); margin-top: 6px; font-style: italic; }
+
+/* LƯỚI 2 CỘT CÂN ĐỐI TUYỆT ĐỐI 50% / 50% */
+.mcq-grid, .tf-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  align-items: stretch;
+}
+.opt-btn {
+  display: flex; align-items: center; gap: 11px; width: 100%; height: 100%;
+  text-align: left; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: #F8FAFC; color: var(--text);
+  font-size: 14.5px; line-height: 1.45; font-family: inherit; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.opt-btn:hover:not(:disabled) { background: #F1F5F9; border-color: #94A3B8; }
+.opt-btn:disabled { cursor: default; }
+.opt-key {
+  width: 28px; height: 28px; border-radius: 8px; background: #fff;
+  border: 1.5px solid #CBD5E1; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 13px; color: #334155; flex-shrink: 0;
+}
+.opt-mark { margin-left: auto; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+
+.opt-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok-txt); font-weight: 600; }
+.opt-btn.is-ok .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt-btn.is-err { background: var(--err-bg); border-color: var(--err); color: var(--err-txt); font-weight: 600; }
+.opt-btn.is-err .opt-key { background: var(--err); border-color: var(--err); color: #fff; }
+.opt-btn.is-dim { opacity: 0.55; background: #fff; }
+
+/* PHẦN II ĐÚNG - SAI */
+.tf-list { display: flex; flex-direction: column; gap: 10px; }
+.tf-item {
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: #F8FAFC;
+}
+.tf-item.row-ok { border-color: var(--ok-bd); background: #F0FDF4; }
+.tf-item.row-err { border-color: var(--err-bd); background: #FFF5F5; }
+.tf-stmt { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; font-size: 14.5px; font-weight: 500; }
+.tf-code {
+  background: #EDE9FE; color: #6D28D9; font-size: 12px; font-weight: 800;
+  padding: 2px 8px; border-radius: 6px; flex-shrink: 0; margin-top: 2px;
+}
+.tf-choice {
+  justify-content: center; font-weight: 800; padding: 9px 12px;
+}
+
+/* GIẢI THÍCH CHI TIẾT */
+.ok-bar {
+  margin-top: 11px; padding: 9px 13px; border-radius: 10px;
+  background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-txt);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; font-size: 13px; font-weight: 700;
+}
+.btn-exp-toggle {
+  background: #fff; color: var(--exp-txt); border: 1.5px solid #FDE68A;
+  padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+.exp-box {
+  margin-top: 10px; padding: 12px 15px; border-radius: 12px;
+  background: var(--exp-bg); border: 1px solid #FDE68A; border-left: 4px solid var(--exp-bd);
+  color: #1E293B; font-size: 13.8px; line-height: 1.55;
+}
+.exp-title { font-weight: 800; color: var(--exp-txt); margin-bottom: 3px; }
+
+/* BẢNG TỔNG KẾT */
+.summary-card {
+  margin-top: 28px; background: #fff; border-radius: 18px; border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(15,23,42,0.06); overflow: hidden;
+}
+.sum-head {
+  background: linear-gradient(135deg, #1E293B, #0F172A); color: #fff;
+  padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.sum-head h2 { font-size: 17px; font-weight: 800; }
+.sum-sub { font-size: 13px; color: #CBD5E1; margin-top: 3px; }
+.sum-score { background: rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: 700; }
+.sum-score strong { font-size: 22px; color: #FBBF24; margin-left: 6px; }
+.sum-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+.sum-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sum-box {
+  background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+  padding: 11px 8px; text-align: center;
+}
+.sum-box-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+.sum-box-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+.sum-rank {
+  padding: 16px 18px; border-radius: 14px; background: #F1F5F9; border: 1px solid #CBD5E1;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.btn-retry-big { background: var(--err); color: #fff; padding: 10px 16px; border-radius: 10px; }
+.btn-retry-big:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.empty-box {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 36px 20px; text-align: center;
+}
+
+/* MODAL & TOAST */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(15,23,42,0.52); backdrop-filter: blur(3px);
+  z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal-card {
+  background: #fff; border-radius: 18px; max-width: 440px; width: 100%;
+  padding: 22px; box-shadow: 0 20px 40px rgba(15,23,42,0.22);
+}
+.modal-card h3 { font-size: 17px; font-weight: 800; margin-top: 6px; }
+.modal-card p { font-size: 14px; color: #475569; margin-top: 8px; line-height: 1.5; }
+.modal-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 120;
+  background: #0F172A; color: #fff; padding: 11px 16px; border-radius: 12px;
+  font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 25px rgba(15,23,42,0.25);
+  display: none; align-items: center; gap: 8px; max-width: 360px;
+}
+.toast.show { display: flex; }
+
+@media (max-width: 639px) {
+  .q-card { padding: 15px; }
+  .mcq-grid, .tf-btn-grid { grid-template-columns: 1fr; }
+  .sum-grid { grid-template-columns: repeat(2, 1fr); }
+  .stu-inputs { justify-content: flex-start; }
+  .toast { left: 16px; right: 16px; max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <span class="hero-badge">Năm học 2026 – 2027 • THPT Long Thới • Chỉ gồm nội dung Lớp 12</span>
+    <h1>PHIẾU ÔN TẬP CUỐI HỌC KÌ I – HÓA HỌC 12</h1>
+    <p>120 câu Trắc nghiệm nhiều lựa chọn (3 Chủ đề) &amp; 88 ý Đúng – Sai (22 câu) • Tự động chấm điểm &amp; Giải thích chi tiết</p>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="container bar-stack">
+    <!-- Dòng 1: Tiêu đề gọn + Họ tên + Lớp -->
+    <div class="bar-row">
+      <div class="bar-brand">🧪 Ôn tập Hóa học 12 – CKI</div>
+      <div class="stu-inputs">
+        <input type="text" id="stu-name" class="inp inp-name" placeholder="Nhập Họ và tên học sinh...">
+        <input type="text" id="stu-cls" class="inp inp-cls" placeholder="VD: 12A2">
+      </div>
+    </div>
+
+    <!-- Dòng 2: Đồng hồ bấm giờ + Thống kê + Nút thao tác -->
+    <div class="bar-row">
+      <div class="timer-wrap" id="timer-wrap">
+        <span class="timer-display" id="timer-display">00:00</span>
+        <button type="button" class="t-btn" id="btn-timer-toggle">▶ Bắt đầu</button>
+        <button type="button" class="t-btn active" id="btn-mode-up" title="Đếm xuôi thời gian làm bài">⏱ Đếm xuôi</button>
+        <button type="button" class="t-btn" id="btn-mode-down" title="Đếm ngược thời gian làm bài">⏳ Đếm ngược</button>
+        <div class="t-presets" id="timer-presets">
+          <button type="button" class="t-btn" data-min="15">15p</button>
+          <button type="button" class="t-btn" data-min="30">30p</button>
+          <button type="button" class="t-btn" data-min="45">45p</button>
+          <input type="number" id="custom-min" class="t-custom" min="1" max="180" value="45" title="Nhập số phút tùy chỉnh">
+        </div>
+      </div>
+
+      <div class="stats-group">
+        <div class="pill pill-done">Đã làm: <span id="st-done">0</span>/208</div>
+        <div class="pill pill-ok">✅ Đúng: <span id="st-ok">0</span></div>
+        <button type="button" id="btn-wrong-filter" class="pill pill-wrong" title="Bấm để lọc và làm lại ngay các câu sai">
+          ❌ Làm sai: <span id="st-err">0</span>
+          <span class="wrong-tag" id="wrong-tag" style="display:none;">Bấm làm lại</span>
+        </button>
+        <div class="pill pill-score">⭐ Điểm: <span id="st-score">0,00</span>/10</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-shuffle" class="btn btn-shuffle">🔀 Hoán đổi đáp án</button>
+        <button type="button" id="btn-reset" class="btn btn-reset">🔄 Làm lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <!-- Thanh chuyển tab 4 phần + Tất cả -->
+  <div class="tabs-bar" id="tabs-bar">
+    <button type="button" class="tab-btn active-all" data-tab="all">📋 Tất cả (208 ý)</button>
+    <button type="button" class="tab-btn" data-tab="t1">🧬 CĐ1 · Amine – Amino acid – Protein (32)</button>
+    <button type="button" class="tab-btn" data-tab="t2">🧴 CĐ2 · Polymer &amp; Vật liệu (38)</button>
+    <button type="button" class="tab-btn" data-tab="t3">🔋 CĐ3 · Pin điện hóa &amp; Điện phân (50)</button>
+    <button type="button" class="tab-btn" data-tab="t4">✅ Phần II · Đúng – Sai (88 ý)</button>
+  </div>
+
+  <div id="retry-banner-slot"></div>
+  <div id="note-slot"></div>
+  <div id="quiz-root" class="quiz-list"></div>
+  <section id="summary-root" class="summary-card"></section>
+</main>
+
+<!-- MODAL XÁC NHẬN HOÁN ĐỔI -->
+<div class="modal-bg" id="modal-shuffle" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:28px;">🔀</div>
+    <h3>Hoán đổi thứ tự đáp án A, B, C, D?</h3>
+    <p>Em đã làm một số câu trắc nghiệm. Nếu hoán đổi thứ tự phương án A, B, C, D cho 120 câu trắc nghiệm (cân bằng đều 30A – 30B – 30C – 30D), hệ thống sẽ <strong>đặt lại phần trắc nghiệm nhiều lựa chọn</strong> để em luyện tập lại từ đầu (giữ nguyên Phần II Đúng – Sai). Em có đồng ý không?</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="cancel-shuffle">Hủy bỏ</button>
+      <button type="button" class="btn btn-shuffle" id="confirm-shuffle">Hoán đổi &amp; Làm lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL XÁC NHẬN LÀM LẠI -->
+<div class="modal-bg" id="modal-reset" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:28px;">🔄</div>
+    <h3>Làm lại toàn bộ phiếu ôn tập?</h3>
+    <p>Toàn bộ câu trả lời, điểm số và đồng hồ bấm giờ sẽ được đặt lại về 0 để em làm lại từ đầu. Em có chắc chắn muốn tiếp tục?</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="cancel-reset">Hủy bỏ</button>
+      <button type="button" class="btn btn-retry-big" id="confirm-reset">Đồng ý làm lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL HẾT GIỜ -->
+<div class="modal-bg" id="modal-timeout" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:30px;">⏰</div>
+    <h3>Đã hết thời gian làm bài!</h3>
+    <p>Đồng hồ đếm ngược đã về 00:00. Em hãy xem bảng tổng kết kết quả bên dưới để kiểm tra điểm số và ôn lại các câu còn sai nhé!</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="close-timeout">Đóng</button>
+      <button type="button" class="btn btn-dark" id="goto-summary">Xem bảng kết quả ngay</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toast-ico">✅</span><span id="toast-txt"></span></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  // =========================================================================
+  // 1. KHO HÌNH VẼ SVG KHOA HỌC SẮC NÉT (KHÔNG ĐÈ CHỮ – KHÔNG LỘ ĐÁP ÁN)
+  // =========================================================================
+  function cellSvg(leftMetal, leftSol, rightMetal, rightSol, volt, labelLeft, labelRight, bridgeTxt) {
+    return `
+      <svg viewBox="0 0 560 220" width="520" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="552" height="212" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <!-- Vôn kế & dây dẫn -->
+        <polyline points="122,78 122,30 258,30" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <polyline points="438,78 438,30 302,30" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <circle cx="280" cy="30" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="280" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">V</text>
+        <rect x="235" y="56" width="90" height="22" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+        <text x="280" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">${volt}</text>
+        <!-- Cốc trái -->
+        <rect x="52" y="102" width="140" height="92" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+        <rect x="52" y="92" width="140" height="14" fill="#FFFFFF"/>
+        <path d="M52,92 L52,188 A8,8 0 0 0 60,196 L184,196 A8,8 0 0 0 192,188 L192,92" fill="none" stroke="#475569" stroke-width="2.5"/>
+        <rect x="110" y="74" width="24" height="92" rx="4" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+        <text x="122" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${leftMetal}</text>
+        <text x="122" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#0369A1">${leftSol}</text>
+        ${labelLeft ? `<text x="102" y="84" text-anchor="end" font-size="11.5" font-weight="800" fill="#DC2626">${labelLeft}</text>` : ''}
+        <!-- Cốc phải -->
+        <rect x="368" y="102" width="140" height="92" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <rect x="368" y="92" width="140" height="14" fill="#FFFFFF"/>
+        <path d="M368,92 L368,188 A8,8 0 0 0 376,196 L500,196 A8,8 0 0 0 508,188 L508,92" fill="none" stroke="#475569" stroke-width="2.5"/>
+        <rect x="426" y="74" width="24" height="92" rx="4" fill="#EA580C" stroke="#9A3412" stroke-width="2"/>
+        <text x="438" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${rightMetal}</text>
+        <text x="438" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">${rightSol}</text>
+        ${labelRight ? `<text x="458" y="84" text-anchor="start" font-size="11.5" font-weight="800" fill="#059669">${labelRight}</text>` : ''}
+        <!-- Cầu muối -->
+        <path d="M168,142 L168,96 Q168,84 180,84 L380,84 Q392,84 392,96 L392,142" fill="none" stroke="#F59E0B" stroke-width="11" stroke-linecap="round"/>
+        <path d="M168,142 L168,96 Q168,84 180,84 L380,84 Q392,84 392,96 L392,142" fill="none" stroke="#FEF3C7" stroke-width="7" stroke-linecap="round"/>
+        <text x="280" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">${bridgeTxt}</text>
+      </svg>
+    `;
+  }
+
+  const SVG = {
+    t1_q23: `
+      <svg viewBox="0 0 660 190" width="640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="652" height="182" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <g font-size="12.5" font-weight="700" fill="#0F172A">
+          <rect x="18" y="16" width="198" height="72" rx="10" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="28" y="34" fill="#0D9488">(1)</text>
+          <text x="117" y="58" text-anchor="middle">H₂N–CH₂–CH₂–CH₃</text>
+
+          <rect x="231" y="16" width="198" height="72" rx="10" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="241" y="34" fill="#0D9488">(2)</text>
+          <text x="330" y="58" text-anchor="middle">H₂N–CH₂–CH₂–CH₂–CH₃</text>
+
+          <rect x="444" y="16" width="198" height="72" rx="10" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="454" y="34" fill="#0D9488">(3)</text>
+          <text x="543" y="58" text-anchor="middle">H₂N–CH(CH₃)–CH₂–CH₃</text>
+
+          <rect x="18" y="102" width="198" height="72" rx="10" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="28" y="120" fill="#0D9488">(4)</text>
+          <polygon points="88,118 112,118 124,138 112,158 88,158 76,138" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+          <line x1="124" y1="138" x2="144" y2="138" stroke="#0F766E" stroke-width="2.2"/>
+          <text x="148" y="143">NH₂</text>
+
+          <rect x="231" y="102" width="198" height="72" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
+          <text x="241" y="120" fill="#EA580C">(5)</text>
+          <text x="330" y="144" text-anchor="middle">CH₃–CH₂–NH–CH₂–CH₃</text>
+
+          <rect x="444" y="102" width="198" height="72" rx="10" fill="#F5F3FF" stroke="#DDD6FE"/>
+          <text x="454" y="120" fill="#7C3AED">(6)</text>
+          <text x="543" y="128" text-anchor="middle">CH₃</text>
+          <line x1="543" y1="132" x2="543" y2="144" stroke="#334155" stroke-width="1.8"/>
+          <text x="543" y="159" text-anchor="middle">C₂H₅–N–C₂H₅</text>
+        </g>
+      </svg>
+    `,
+    t1_q28: `
+      <svg viewBox="0 0 640 132" width="620" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="632" height="124" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <g font-size="12" font-weight="700" fill="#0F172A">
+          <rect x="14" y="16" width="144" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="24" y="34" fill="#334155">(1)</text>
+          <polygon points="56,48 76,48 86,66 76,84 56,84 46,66" fill="none" stroke="#334155" stroke-width="2"/>
+          <circle cx="66" cy="66" r="10" fill="none" stroke="#334155" stroke-width="1.5"/>
+          <line x1="86" y1="66" x2="104" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="108" y="70">NH₂</text>
+          <text x="86" y="106" text-anchor="middle" font-size="11" fill="#475569">Aniline</text>
+
+          <rect x="170" y="16" width="148" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="180" y="34" fill="#334155">(2)</text>
+          <polygon points="200,48 218,48 227,66 218,84 200,84 191,66" fill="none" stroke="#334155" stroke-width="2"/>
+          <circle cx="209" cy="66" r="9" fill="none" stroke="#334155" stroke-width="1.5"/>
+          <line x1="227" y1="66" x2="241" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="244" y="70">NH–CH₃</text>
+          <text x="244" y="106" text-anchor="middle" font-size="11" fill="#475569">N-methylaniline</text>
+
+          <rect x="330" y="16" width="148" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="340" y="34" fill="#334155">(3)</text>
+          <polygon points="356,48 374,48 383,66 374,84 356,84 347,66" fill="none" stroke="#334155" stroke-width="2"/>
+          <circle cx="365" cy="66" r="9" fill="none" stroke="#334155" stroke-width="1.5"/>
+          <line x1="383" y1="66" x2="395" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="398" y="70">CH₂–NH₂</text>
+          <text x="404" y="106" text-anchor="middle" font-size="11" fill="#475569">Benzylamine</text>
+
+          <rect x="490" y="16" width="136" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="500" y="34" fill="#334155">(4)</text>
+          <text x="496" y="70" font-size="11">CH₃</text>
+          <line x1="521" y1="66" x2="531" y2="66" stroke="#334155" stroke-width="2"/>
+          <polygon points="540,48 558,48 567,66 558,84 540,84 531,66" fill="none" stroke="#334155" stroke-width="2"/>
+          <circle cx="549" cy="66" r="9" fill="none" stroke="#334155" stroke-width="1.5"/>
+          <line x1="567" y1="66" x2="578" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="581" y="70">NH₂</text>
+          <text x="558" y="106" text-anchor="middle" font-size="11" fill="#475569">p-Toluidine</text>
+        </g>
+      </svg>
+    `,
+    t1_q29: `
+      <svg viewBox="0 0 600 140" width="560" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="592" height="132" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <g font-size="15" font-weight="800" fill="#0F172A">
+          <text x="42" y="78">H₂N–CH₂</text>
+          <line x1="126" y1="73" x2="176" y2="73" stroke="#334155" stroke-width="2.4"/>
+          <text x="184" y="78">C</text>
+          <line x1="187" y1="60" x2="187" y2="38" stroke="#334155" stroke-width="2"/>
+          <line x1="193" y1="60" x2="193" y2="38" stroke="#334155" stroke-width="2"/>
+          <text x="184" y="34" fill="#0F172A">O</text>
+
+          <line x1="202" y1="73" x2="262" y2="73" stroke="#334155" stroke-width="2.4"/>
+          <text x="270" y="78" fill="#0F172A">NH</text>
+
+          <line x1="302" y1="73" x2="352" y2="73" stroke="#334155" stroke-width="2.4"/>
+          <text x="358" y="78">CH(CH₃)</text>
+
+          <line x1="436" y1="73" x2="486" y2="73" stroke="#334155" stroke-width="2.4"/>
+          <text x="494" y="78">COOH</text>
+        </g>
+        <!-- Đánh số (1) (2) (3) (4) đồng nhất màu trung tính #334155 -->
+        <g font-size="12.5" font-weight="800" text-anchor="middle" fill="#334155" stroke="#334155">
+          <line x1="151" y1="108" x2="151" y2="80" stroke-width="1.6"/>
+          <text x="151" y="123" stroke="none">(1)</text>
+          <line x1="232" y1="108" x2="232" y2="80" stroke-width="1.6"/>
+          <text x="232" y="123" stroke="none">(2)</text>
+          <line x1="327" y1="108" x2="327" y2="80" stroke-width="1.6"/>
+          <text x="327" y="123" stroke="none">(3)</text>
+          <line x1="461" y1="108" x2="461" y2="80" stroke-width="1.6"/>
+          <text x="461" y="123" stroke="none">(4)</text>
+        </g>
+      </svg>
+    `,
+    t2_q18: `
+      <svg viewBox="0 0 180 155" width="150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="172" height="147" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+        <polygon points="90,22 142,110 38,110" fill="none" stroke="#1D4ED8" stroke-width="6" stroke-linejoin="round" stroke-dasharray="48,14"/>
+        <text x="90" y="92" text-anchor="middle" font-size="28" font-weight="900" fill="#1D4ED8">06</text>
+        <text x="90" y="138" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">PS</text>
+      </svg>
+    `,
+    t2_q25: `
+      <svg viewBox="0 0 180 155" width="150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="172" height="147" rx="14" fill="#F0FDFA" stroke="#99F6E4"/>
+        <polygon points="90,22 142,110 38,110" fill="none" stroke="#0D9488" stroke-width="6" stroke-linejoin="round" stroke-dasharray="48,14"/>
+        <text x="90" y="92" text-anchor="middle" font-size="28" font-weight="900" fill="#0D9488">05</text>
+        <text x="90" y="138" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">PP</text>
+      </svg>
+    `,
+    tf_q1: cellSvg('Zn', 'dd ZnSO₄', 'Cu', 'dd CuSO₄', '1,10 V', 'Anode (−)', 'Cathode (+)', 'Cầu muối'),
+    tf_q2: cellSvg('Zn', 'ZnCl₂ 1M', 'Pt/H₂', 'HCl 1M', '0,762 V', 'Anode (−)', 'Cathode (+)', 'Cầu muối'),
+    tf_q4: cellSvg('Cu', 'Cu(NO₃)₂ 1M', 'Ag', 'AgNO₃ 1M', '0,459 V', 'Anode (−)', 'Cathode (+)', 'Cầu muối'),
+    tf_q5: cellSvg('Zn', 'ZnSO₄ 1M', 'Cu', 'CuSO₄ 1M', '1,102 V', 'Anode (−)', 'Cathode (+)', 'Cầu muối'),
+    tf_q6: cellSvg('A', 'dd B', 'E', 'dd D', 'Vôn kế', '', '', 'Cầu muối C'),
+    tf_q7: `
+      <svg viewBox="0 0 520 205" width="490" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="512" height="197" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="200" y="14" width="120" height="30" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+        <text x="260" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">Nguồn DC (+ / −)</text>
+        <polyline points="200,29 145,29 145,78" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+        <polyline points="320,29 375,29 375,78" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="130" y="24" text-anchor="end" font-size="12" font-weight="800" fill="#DC2626">(+) Anode</text>
+        <text x="390" y="24" text-anchor="start" font-size="12" font-weight="800" fill="#2563EB">(−) Cathode</text>
+        <rect x="82" y="92" width="356" height="96" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+        <rect x="133" y="76" width="24" height="86" rx="4" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+        <text x="145" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Zn</text>
+        <circle cx="375" cy="96" r="14" fill="none" stroke="#475569" stroke-width="4"/>
+        <line x1="375" y1="110" x2="375" y2="162" stroke="#475569" stroke-width="5"/>
+        <line x1="375" y1="145" x2="389" y2="145" stroke="#475569" stroke-width="4"/>
+        <line x1="375" y1="156" x2="387" y2="156" stroke="#475569" stroke-width="4"/>
+        <text x="375" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">Chìa khóa sắt</text>
+        <text x="260" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369A1">Dung dịch muối Zn²⁺</text>
+      </svg>
+    `,
+    tf_q9: `
+      <svg viewBox="0 0 500 205" width="470" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="492" height="197" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="195" y="12" width="110" height="26" rx="7" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+        <text x="250" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#4338CA">Nguồn điện DC</text>
+        <polyline points="195,25 160,25 160,64" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+        <polyline points="305,25 340,25 340,64" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+        <path d="M132,68 L132,148 A45,45 0 0 0 177,192 L323,192 A45,45 0 0 0 368,148 L368,68" fill="none" stroke="#0284C7" stroke-width="42" stroke-linecap="round"/>
+        <path d="M132,68 L132,148 A45,45 0 0 0 177,192 L323,192 A45,45 0 0 0 368,148 L368,68" fill="none" stroke="#BAE6FD" stroke-width="36" stroke-linecap="round"/>
+        <rect x="152" y="58" width="16" height="80" rx="3" fill="#334155"/>
+        <rect x="150" y="96" width="20" height="42" rx="3" fill="#EA580C" opacity="0.88"/>
+        <text x="104" y="72" text-anchor="end" font-size="11.5" font-weight="800" fill="#2563EB">Cathode (−)</text>
+        <text x="104" y="120" text-anchor="end" font-size="11.5" font-weight="800" fill="#C2410C">Cu bám</text>
+        <rect x="332" y="58" width="16" height="80" rx="3" fill="#334155"/>
+        <circle cx="354" cy="96" r="4" fill="#fff" stroke="#0284C7"/><circle cx="358" cy="82" r="3.5" fill="#fff" stroke="#0284C7"/>
+        <text x="396" y="72" text-anchor="start" font-size="11.5" font-weight="800" fill="#DC2626">Anode (+)</text>
+        <text x="396" y="102" text-anchor="start" font-size="11.5" font-weight="800" fill="#0F766E">Khí O₂ ↑</text>
+        <text x="250" y="182" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">Dung dịch CuSO₄</text>
+      </svg>
+    `,
+    tf_q10: `
+      <svg viewBox="0 0 520 200" width="490" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="512" height="192" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="75" y="64" width="370" height="118" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+        <line x1="260" y1="64" x2="260" y2="182" stroke="#D97706" stroke-width="4" stroke-dasharray="6,4"/>
+        <text x="260" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">Màng ngăn xốp</text>
+        <rect x="135" y="42" width="18" height="106" rx="3" fill="#334155"/>
+        <text x="144" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#2563EB">Cathode (−)</text>
+        <text x="165" y="105" font-size="12" font-weight="800" fill="#0F766E">Khí H₂ ↑</text>
+        <text x="165" y="158" font-size="12" font-weight="800" fill="#0369A1">Tạo dd NaOH</text>
+        <rect x="367" y="42" width="18" height="106" rx="3" fill="#334155"/>
+        <text x="376" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">Anode (+)</text>
+        <text x="295" y="105" font-size="12" font-weight="800" fill="#15803D">Khí Cl₂ ↑</text>
+        <text x="330" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">dd NaCl bão hòa</text>
+      </svg>
+    `,
+    tf_q11: `
+      <svg viewBox="0 0 520 200" width="490" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="512" height="192" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="200" y="12" width="120" height="28" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+        <text x="260" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="#4338CA">Nguồn điện DC</text>
+        <polyline points="200,26 145,26 145,74" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+        <polyline points="320,26 375,26 375,74" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+        <rect x="82" y="88" width="356" height="96" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+        <rect x="133" y="72" width="24" height="86" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+        <text x="145" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">Ag</text>
+        <text x="145" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#DC2626">Anode (+)</text>
+        <line x1="375" y1="74" x2="375" y2="128" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="375" cy="144" rx="15" ry="20" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+        <text x="375" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563EB">Cathode (−)</text>
+        <text x="375" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">Chiếc thìa đồng</text>
+        <text x="255" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">Dung dịch AgNO₃</text>
+      </svg>
+    `,
+    tf_q12: `
+      <svg viewBox="0 0 640 200" width="620" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="632" height="192" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <text x="160" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">Sơ đồ (1): Điện phân dd CuSO₄ (điện cực trơ)</text>
+        <rect x="34" y="54" width="252" height="114" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+        <rect x="86" y="40" width="18" height="92" rx="3" fill="#334155"/>
+        <rect x="216" y="40" width="18" height="92" rx="3" fill="#334155"/>
+        <text x="95" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#2563EB">Cathode (−) · Cu</text>
+        <text x="225" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">Anode (+) · O₂↑</text>
+
+        <text x="480" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="#C2410C">Sơ đồ (2): Tinh luyện đồng (Cu)</text>
+        <rect x="354" y="54" width="252" height="114" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+        <rect x="396" y="40" width="32" height="92" rx="4" fill="#9A3412" stroke="#7C2D12" stroke-width="2"/>
+        <rect x="536" y="40" width="12" height="92" rx="3" fill="#FB923C" stroke="#C2410C" stroke-width="2"/>
+        <ellipse cx="412" cy="160" rx="28" ry="5" fill="#64748B"/>
+        <text x="412" y="150" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7C2D12">Cu thô (+)</text>
+        <text x="412" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Bùn anode</text>
+        <text x="542" y="154" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563EB">Cu tinh khiết (−)</text>
+      </svg>
+    `
+  };
+
+  // =========================================================================
+  // 2. TÓM TẮT KIẾN THỨC TRỌNG TÂM CHO TỪNG TAB
+  // =========================================================================
+  const NOTES = {
+    t1: {
+      title: '📌 Tóm tắt kiến thức trọng tâm – Chủ đề 1: Amine, Amino acid, Peptide & Protein',
+      html: `<ul>
+        <li><b>Amine:</b> Dẫn xuất của NH<sub>3</sub>. Bậc amine = số gốc hydrocarbon gắn vào N: RNH<sub>2</sub> (bậc 1), R<sub>2</sub>NH (bậc 2), R<sub>3</sub>N (bậc 3). C<sub>3</sub>H<sub>9</sub>N có 2 bậc 1, 1 bậc 2, 1 bậc 3.</li>
+        <li><b>Tính chất:</b> Alkylamine (CH<sub>3</sub>NH<sub>2</sub>, C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>) làm quỳ tím hóa xanh; Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>) tạo kết tủa trắng với nước Br<sub>2</sub> và tan trong HCl.</li>
+        <li><b>Amino acid:</b> Tạp chức (–NH<sub>2</sub> và –COOH), tồn tại dạng <b>ion lưỡng cực</b> (chất rắn, nhiệt độ nóng chảy cao, tan tốt trong nước). Điện di: pH &lt; pI → cation (về cực âm); pH &gt; pI → anion (về cực dương).</li>
+        <li><b>Peptide &amp; Protein:</b> Nối nhau bằng liên kết peptide –CO–NH– (n gốc có n−1 liên kết). Từ tripeptide trở lên cho <b>phản ứng màu biuret</b> màu tím với Cu(OH)<sub>2</sub>/OH<sup>−</sup>; protein tác dụng HNO<sub>3</sub> đặc cho màu vàng.</li>
+      </ul>`
+    },
+    t2: {
+      title: '📌 Tóm tắt kiến thức trọng tâm – Chủ đề 2: Polymer & Vật liệu polymer',
+      html: `<ul>
+        <li><b>Cấu trúc mạch:</b> Không phân nhánh (PE, PVC, PP, PVA, polyisoprene); phân nhánh (amylopectin, glycogen); mạng lưới không gian (cao su lưu hóa, poly(urea–formaldehyde)).</li>
+        <li><b>Chất dẻo:</b> PE (CH<sub>2</sub>=CH<sub>2</sub>), PP (CH<sub>2</sub>=CH–CH<sub>3</sub>, kí hiệu 05-PP), PVC (CH<sub>2</sub>=CH–Cl), PS (CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>, kí hiệu 06-PS), PMMA (CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub> – thủy tinh hữu cơ).</li>
+        <li><b>Cao su &amp; Tơ:</b> Cao su buna-S đồng trùng hợp buta-1,3-diene + styrene; lưu hóa cao su tạo cầu nối –S–S– (tăng mạch). Tơ thiên nhiên (bông, tơ tằm); tơ nhân tạo (visco, cellulose acetate); tơ tổng hợp (nitron/olon từ CH<sub>2</sub>=CH–CN, nylon-6,6 trùng ngưng).</li>
+      </ul>`
+    },
+    t3: {
+      title: '📌 Tóm tắt kiến thức trọng tâm – Chủ đề 3: Thế điện cực, Pin điện hóa & Điện phân',
+      html: `<ul>
+        <li><b>Thế điện cực chuẩn E°:</b> E° càng âm → tính khử kim loại càng mạnh (Mg &gt; Al &gt; Zn &gt; Fe &gt; Ni &gt; Pb &gt; Cu &gt; Ag &gt; Hg).</li>
+        <li><b>Pin Galvani:</b> Anode (cực âm) xảy ra oxi hóa; Cathode (cực dương) xảy ra khử. Công thức: <b>E°<sub>pin</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub></b>. Rút cầu muối → mạch hở → U = 0.</li>
+        <li><b>Điện phân:</b> Cathode (−) luôn xảy ra <b>khử</b> (ion tính oxi hóa mạnh khử trước: Ag<sup>+</sup> &gt; Fe<sup>3+</sup> &gt; Cu<sup>2+</sup> &gt; H<sup>+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup> &gt; H<sub>2</sub>O; Na<sup>+</sup>, K<sup>+</sup>, Mg<sup>2+</sup>, Al<sup>3+</sup> không bị khử trong dd). Anode (+) luôn xảy ra <b>oxi hóa</b> (Cl<sup>−</sup> trước H<sub>2</sub>O; SO<sub>4</sub><sup>2−</sup>, NO<sub>3</sub><sup>−</sup> không bị oxi hóa).</li>
+      </ul>`
+    },
+    t4: {
+      title: '📌 Tóm tắt kiến thức trọng tâm – Phần II: Các dạng bài Đúng – Sai trọng điểm',
+      html: `<ul>
+        <li><b>Pin Galvani:</b> Điện cực anode tan dần (giảm khối lượng), cathode tăng khối lượng; electron đi từ anode → cathode ở mạch ngoài (chiều dòng điện ngược lại).</li>
+        <li><b>Mạ điện &amp; Tinh luyện:</b> Vật cần mạ / kim loại tinh khiết gắn <b>cathode (−)</b>; thanh kim loại mạ / kim loại thô gắn <b>anode (+)</b> → nồng độ ion kim loại trong dung dịch hầu như không đổi.</li>
+        <li><b>Điện phân dd NaCl có màng ngăn:</b> Cathode khử H<sub>2</sub>O tạo H<sub>2</sub> + NaOH; Anode oxi hóa Cl<sup>−</sup> tạo Cl<sub>2</sub>; màng ngăn tránh Cl<sub>2</sub> tác dụng NaOH.</li>
+        <li><b>Peptide, Protein, Amino acid &amp; Polymer/Composite:</b> Phản ứng biuret (màu tím) cần từ 2 liên kết peptide trở lên (tripeptide trở lên); protein cầu tan trong nước, protein sợi không tan; dùng quỳ tím phân biệt Ala (không đổi), Lys (xanh), Glu (đỏ). Polymer nhiệt rắn không nóng chảy khi đun nóng; tơ thường có mạch không phân nhánh; cao su lưu hóa có cầu nối –S–S–; composite gồm vật liệu nền (thường là nhựa polymer) và vật liệu cốt (đảm bảo đặc tính cơ học).</li>
+      </ul>`
+    }
+  };
+
+  // =========================================================================
+  // 3. DỮ LIỆU CHÍNH XÁC 100% (120 MCQ + 22 CÂU / 88 Ý ĐÚNG-SAI = 208 Ý)
+  // =========================================================================
+  const MCQS = [
+    // === CHỦ ĐỀ 1 (32 CÂU) ===
+    { id:'c1_1', tab:'t1', num:'Câu 1', q:'Chất nào sau đây thuộc loại amine bậc ba?', opts:[{k:'A',t:'(CH<sub>3</sub>)<sub>3</sub>N'},{k:'B',t:'CH<sub>3</sub>–NH<sub>2</sub>'},{k:'C',t:'C<sub>2</sub>H<sub>5</sub>–NH<sub>2</sub>'},{k:'D',t:'CH<sub>3</sub>–NH–CH<sub>3</sub>'}], ans:'A', exp:'(CH<sub>3</sub>)<sub>3</sub>N có cả 3 nguyên tử H của NH<sub>3</sub> bị thay thế bởi 3 gốc CH<sub>3</sub>– nên là amine bậc ba.' },
+    { id:'c1_2', tab:'t1', num:'Câu 2', q:'Peptide bị thủy phân hoàn toàn nhờ xúc tác acid tạo thành các', opts:[{k:'A',t:'Alcohol'},{k:'B',t:'α-amino acid'},{k:'C',t:'Amine'},{k:'D',t:'Aldehyde'}], ans:'B', exp:'Các liên kết peptide bị cắt đứt hoàn toàn, thu được hỗn hợp các α-amino acid cấu tạo nên peptide.' },
+    { id:'c1_3', tab:'t1', num:'Câu 3', q:'Hợp chất nào sau đây <b>không</b> phải là α-amino acid?', opts:[{k:'A',t:'H<sub>2</sub>N–CH<sub>2</sub>–COOH'},{k:'B',t:'CH<sub>3</sub>–CH(NH<sub>2</sub>)–COOH'},{k:'C',t:'H<sub>2</sub>N–CH<sub>2</sub>–CH<sub>2</sub>–COOH'},{k:'D',t:'HOOC–CH<sub>2</sub>–CH(NH<sub>2</sub>)–COOH'}], ans:'C', exp:'Ở H<sub>2</sub>N–CH<sub>2</sub>–CH<sub>2</sub>–COOH, nhóm –NH<sub>2</sub> gắn vào carbon β (cách nhóm –COOH một carbon) nên đây là β-amino acid. Ba chất còn lại có –NH<sub>2</sub> gắn trực tiếp vào carbon α.' },
+    { id:'c1_4', tab:'t1', num:'Câu 4', q:'Trong môi trường kiềm, tripeptide tác dụng với Cu(OH)<sub>2</sub> cho hợp chất màu', opts:[{k:'A',t:'Vàng'},{k:'B',t:'Tím'},{k:'C',t:'Xanh'},{k:'D',t:'Đỏ'}], ans:'B', exp:'Đây là phản ứng màu biuret: peptide có từ 2 liên kết peptide trở lên tạo phức màu tím với Cu(OH)<sub>2</sub> trong môi trường kiềm.' },
+    { id:'c1_5', tab:'t1', num:'Câu 5', q:'Khi nhỏ acid HNO<sub>3</sub> đậm đặc vào dung dịch lòng trắng trứng và đun nóng, hỗn hợp thấy xuất hiện …(1)…; cho copper(II) hydroxide vào dung dịch lòng trắng trứng thấy màu …(2)… xuất hiện.', opts:[{k:'A',t:'(1) kết tủa màu vàng, (2) xanh'},{k:'B',t:'(1) kết tủa màu xanh, (2) vàng'},{k:'C',t:'(1) kết tủa màu trắng, (2) tím'},{k:'D',t:'(1) kết tủa màu vàng, (2) tím'}], ans:'D', exp:'Protein phản ứng với HNO<sub>3</sub> đặc tạo kết tủa màu vàng (phản ứng xanthoprotein), và cho phản ứng màu biuret màu tím với Cu(OH)<sub>2</sub>.' },
+    { id:'c1_6', tab:'t1', num:'Câu 6', q:'Chất nào sau đây thuộc loại amine bậc hai?', opts:[{k:'A',t:'CH<sub>3</sub>NH<sub>2</sub>'},{k:'B',t:'C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>'},{k:'C',t:'C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>'},{k:'D',t:'CH<sub>3</sub>NHCH<sub>3</sub>'}], ans:'D', exp:'CH<sub>3</sub>NHCH<sub>3</sub> có 2 gốc hydrocarbon thay thế 2 H trong NH<sub>3</sub> nên là amine bậc hai.' },
+    { id:'c1_7', tab:'t1', num:'Câu 7', q:'Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>) phản ứng với dung dịch', opts:[{k:'A',t:'NaOH'},{k:'B',t:'HCl'},{k:'C',t:'Na<sub>2</sub>CO<sub>3</sub>'},{k:'D',t:'NaCl'}], ans:'B', exp:'Aniline có tính base yếu, tác dụng với acid mạnh HCl tạo muối C<sub>6</sub>H<sub>5</sub>NH<sub>3</sub>Cl tan trong nước; không phản ứng với NaOH hay Na<sub>2</sub>CO<sub>3</sub>.' },
+    { id:'c1_8', tab:'t1', num:'Câu 8', q:'Công thức của glycine là', opts:[{k:'A',t:'H<sub>2</sub>NCH<sub>2</sub>COOH'},{k:'B',t:'CH<sub>3</sub>NH<sub>2</sub>'},{k:'C',t:'C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>'},{k:'D',t:'H<sub>2</sub>NCH(CH<sub>3</sub>)COOH'}], ans:'A', exp:'Glycine là α-amino acid đơn giản nhất: H<sub>2</sub>N–CH<sub>2</sub>–COOH. Phương án H<sub>2</sub>NCH(CH<sub>3</sub>)COOH là alanine.' },
+    { id:'c1_9', tab:'t1', num:'Câu 9', q:'Amino acid là hợp chất hữu cơ trong phân tử', opts:[{k:'A',t:'Chứa nhóm carboxyl và nhóm amino'},{k:'B',t:'Chỉ chứa nhóm amino'},{k:'C',t:'Chỉ chứa nhóm carboxyl'},{k:'D',t:'Chỉ chứa nitrogen hoặc carbon'}], ans:'A', exp:'Amino acid là hợp chất tạp chức, phân tử chứa đồng thời nhóm amino (–NH<sub>2</sub>) và nhóm carboxyl (–COOH).' },
+    { id:'c1_10', tab:'t1', num:'Câu 10', q:'Dạng ion chủ yếu nào của amino acid (ví dụ glycine) có trong môi trường acid mạnh (pH thấp)?', opts:[{k:'A',t:'H<sub>2</sub>N–CH<sub>2</sub>–COO<sup>−</sup>'},{k:'B',t:'H<sub>3</sub>N<sup>+</sup>–CH<sub>2</sub>–COO<sup>−</sup> (ion lưỡng cực)'},{k:'C',t:'H<sub>2</sub>N–CH<sub>2</sub>–COOH (phân tử trung hòa)'},{k:'D',t:'H<sub>3</sub>N<sup>+</sup>–CH<sub>2</sub>–COOH (cation)'}], ans:'D', exp:'Trong môi trường acid mạnh, cả hai nhóm đều bị proton hóa: –NH<sub>2</sub> thành –NH<sub>3</sub><sup>+</sup> và –COO<sup>−</sup> thành –COOH, amino acid tồn tại chủ yếu ở dạng cation.' },
+    { id:'c1_11', tab:'t1', num:'Câu 11', q:'Tính chất nào sau đây là tính chất vật lí đặc trưng của amino acid?', opts:[{k:'A',t:'Nhiệt độ nóng chảy cao'},{k:'B',t:'Không hòa tan trong nước'},{k:'C',t:'Là chất khí ở nhiệt độ phòng'},{k:'D',t:'Có độc tính rất cao'}], ans:'A', exp:'Amino acid tồn tại dạng ion lưỡng cực với cấu trúc tinh thể ion nên là chất rắn, nhiệt độ nóng chảy cao và tan tốt trong nước.' },
+    { id:'c1_12', tab:'t1', num:'Câu 12', q:'Dãy nào dưới đây chỉ chứa các amino acid có số nhóm amino bằng số nhóm carboxyl?', opts:[{k:'A',t:'Gly, Val, Ala'},{k:'B',t:'Gly, Ala, Glu'},{k:'C',t:'Gly, Ala, Lys'},{k:'D',t:'Val, Lys, Ala'}], ans:'A', exp:'Gly, Val, Ala đều có 1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH. Glu có 2 nhóm –COOH, Lys có 2 nhóm –NH<sub>2</sub>.' },
+    { id:'c1_13', tab:'t1', num:'Câu 13', q:'Protein không tham gia loại phản ứng nào dưới đây?', opts:[{k:'A',t:'Phản ứng thủy phân'},{k:'B',t:'Phản ứng màu với Cu(OH)<sub>2</sub>'},{k:'C',t:'Phản ứng màu với HNO<sub>3</sub>'},{k:'D',t:'Phản ứng khử thành alcohol'}], ans:'D', exp:'Protein tham gia phản ứng thủy phân, phản ứng màu biuret và phản ứng màu với HNO<sub>3</sub> đặc; không có phản ứng khử thành alcohol.' },
+    { id:'c1_14', tab:'t1', num:'Câu 14', q:'Dạng tồn tại chính của amino acid là dạng nào sau đây?', opts:[{k:'A',t:'Phân tử trung hòa'},{k:'B',t:'Ion lưỡng cực'},{k:'C',t:'Cation'},{k:'D',t:'Anion'}], ans:'B', exp:'Nhóm –COOH nhường proton cho nhóm –NH<sub>2</sub>, tạo ion lưỡng cực H<sub>3</sub>N<sup>+</sup>–CHR–COO<sup>−</sup>.' },
+    { id:'c1_15', tab:'t1', num:'Câu 15', q:'Peptide là các hợp chất hữu cơ được tạo thành từ các', opts:[{k:'A',t:'Đơn vị glucose'},{k:'B',t:'Acid béo'},{k:'C',t:'Đơn vị α-amino acid'},{k:'D',t:'Đơn vị hydrocarbon'}], ans:'C', exp:'Peptide gồm các đơn vị α-amino acid liên kết với nhau bằng liên kết peptide –CO–NH–.' },
+    { id:'c1_16', tab:'t1', num:'Câu 16', q:'Chất nào dưới đây là một dipeptide?', opts:[{k:'A',t:'Gly–Ala'},{k:'B',t:'Gly–Ala–Val'},{k:'C',t:'Val'},{k:'D',t:'Gly–Gly–Ala–Val'}], ans:'A', exp:'Dipeptide gồm đúng 2 đơn vị α-amino acid nối nhau qua 1 liên kết peptide.' },
+    { id:'c1_17', tab:'t1', num:'Câu 17', q:'Nhóm chức nào sau đây là đặc trưng cho amine?', opts:[{k:'A',t:'–OH'},{k:'B',t:'–COOH'},{k:'C',t:'–NH<sub>2</sub>'},{k:'D',t:'–CHO'}], ans:'C', exp:'Amine là dẫn xuất của ammonia, nhóm chức đặc trưng là –NH<sub>2</sub> (hoặc –NH–, –N&lt; tùy bậc).' },
+    { id:'c1_18', tab:'t1', num:'Câu 18', q:'Trong cơ thể, enzyme có chức năng nào sau đây?', opts:[{k:'A',t:'Cấu trúc tế bào'},{k:'B',t:'Chất điện giải'},{k:'C',t:'Chất dự trữ năng lượng'},{k:'D',t:'Xúc tác sinh học'}], ans:'D', exp:'Enzyme là protein có vai trò xúc tác cho các phản ứng sinh hóa trong cơ thể sống.' },
+    { id:'c1_19', tab:'t1', num:'Câu 19', q:'Số đồng phân amine bậc 1, bậc 2 và bậc 3 ứng với công thức phân tử C<sub>3</sub>H<sub>9</sub>N lần lượt là', opts:[{k:'A',t:'1 – 2 – 1'},{k:'B',t:'2 – 1 – 1'},{k:'C',t:'1 – 1 – 2'},{k:'D',t:'2 – 1 – 2'}], ans:'B', exp:'Bậc 1: CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub> và (CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub> (2); bậc 2: CH<sub>3</sub>–NH–C<sub>2</sub>H<sub>5</sub> (1); bậc 3: (CH<sub>3</sub>)<sub>3</sub>N (1).' },
+    { id:'c1_20', tab:'t1', num:'Câu 20', q:'Kết tủa trắng xuất hiện khi nhỏ dung dịch bromine vào', opts:[{k:'A',t:'Ethyl alcohol'},{k:'B',t:'Benzene'},{k:'C',t:'Aniline'},{k:'D',t:'Acetic acid'}], ans:'C', exp:'Aniline tác dụng với nước bromine tạo kết tủa trắng 2,4,6-tribromoaniline và làm mất màu nước bromine.' },
+    { id:'c1_21', tab:'t1', num:'Câu 21', q:'Nhỏ vài giọt dung dịch ethylamine lên giấy quỳ tím, phần giấy quỳ tím được nhỏ dung dịch sẽ', opts:[{k:'A',t:'Không đổi màu'},{k:'B',t:'Chuyển thành màu xanh'},{k:'C',t:'Chuyển thành màu hồng'},{k:'D',t:'Chuyển thành màu cam'}], ans:'B', exp:'Ethylamine là alkylamine có tính base mạnh hơn ammonia nên dung dịch làm quỳ tím hóa xanh.' },
+    { id:'c1_22', tab:'t1', num:'Câu 22', q:'Các amino acid thường có độ tan trong nước như thế nào?', opts:[{k:'A',t:'Tan tốt'},{k:'B',t:'Không tan'},{k:'C',t:'Tan ít'},{k:'D',t:'Tan vô hạn'}], ans:'A', exp:'Do tồn tại ở dạng ion lưỡng cực, các amino acid tan tốt trong nước (dung môi phân cực).' },
+    { id:'c1_23', tab:'t1', num:'Câu 23', svg:SVG.t1_q23, cap:'Hình minh họa 6 công thức cấu tạo amine (1) – (6)', q:'Quan sát các amine có công thức cấu tạo như hình dưới đây. Trong số các amine trên, có bao nhiêu amine bậc một?', opts:[{k:'A',t:'1'},{k:'B',t:'2'},{k:'C',t:'3'},{k:'D',t:'4'}], ans:'D', exp:'Các amine (1), (2), (3) và (4) đều có nhóm –NH<sub>2</sub> gắn với một gốc hydrocarbon nên là amine bậc một. (5) là amine bậc hai, (6) là amine bậc ba.' },
+    { id:'c1_24', tab:'t1', num:'Câu 24', q:'Khi tiến hành thí nghiệm với nitric acid đặc, nếu không cẩn thận có thể bị dính nitric acid này vào tay. Khi đó, tại chỗ bị dính nitric acid đặc, da tay bị chuyển thành', opts:[{k:'A',t:'Màu vàng'},{k:'B',t:'Màu đen'},{k:'C',t:'Màu hồng'},{k:'D',t:'Màu tím'}], ans:'A', exp:'Protein trong da phản ứng với HNO<sub>3</sub> đặc tạo hợp chất nitro màu vàng.' },
+    { id:'c1_25', tab:'t1', num:'Câu 25', q:'Cho hexapeptide X: Gly–Ala–Gly–Val–Ala–Gly. Số liên kết peptide có trong X là', opts:[{k:'A',t:'3'},{k:'B',t:'4'},{k:'C',t:'5'},{k:'D',t:'6'}], ans:'C', exp:'Peptide tạo bởi n gốc α-amino acid thì có (n − 1) liên kết peptide: 6 − 1 = 5.' },
+    { id:'c1_26', tab:'t1', num:'Câu 26', q:'Loại liên kết được hình thành giữa các amino acid trong peptide được gọi là', opts:[{k:'A',t:'Liên kết ion'},{k:'B',t:'Liên kết hydrogen'},{k:'C',t:'Liên kết peptide'},{k:'D',t:'Liên kết cộng hóa trị'}], ans:'C', exp:'Liên kết –CO–NH– giữa hai đơn vị α-amino acid được gọi là liên kết peptide.' },
+    { id:'c1_27', tab:'t1', num:'Câu 27', q:'Số đồng phân cấu tạo của α-amino acid ứng với công thức phân tử C<sub>3</sub>H<sub>7</sub>O<sub>2</sub>N là', opts:[{k:'A',t:'2'},{k:'B',t:'4'},{k:'C',t:'3'},{k:'D',t:'1'}], ans:'D', exp:'Chỉ có 1 α-amino acid duy nhất là alanine: CH<sub>3</sub>–CH(NH<sub>2</sub>)–COOH (còn H<sub>2</sub>N–CH<sub>2</sub>–CH<sub>2</sub>–COOH là β-amino acid).' },
+    { id:'c1_28', tab:'t1', num:'Câu 28', svg:SVG.t1_q28, cap:'Hình minh họa 4 công thức amine có vòng benzene (1) – (4)', q:'Quan sát các amine có công thức cấu tạo sau. Amine nào <b>không</b> thuộc loại arylamine?', opts:[{k:'A',t:'(3)'},{k:'B',t:'(2)'},{k:'C',t:'(4)'},{k:'D',t:'(1)'}], ans:'A', exp:'Arylamine có nguyên tử nitrogen liên kết trực tiếp với vòng benzene. Ở (3) (benzylamine), nhóm –NH<sub>2</sub> gắn qua nhóm –CH<sub>2</sub>– nên không phải arylamine.' },
+    { id:'c1_29', tab:'t1', num:'Câu 29', svg:SVG.t1_q29, cap:'Sơ đồ cấu trúc dipeptide Gly–Ala với các vị trí liên kết (1), (2), (3), (4)', q:'Trong cấu trúc phân tử của chất cho ở hình sau, liên kết peptide là', opts:[{k:'A',t:'Liên kết (1)'},{k:'B',t:'Liên kết (2)'},{k:'C',t:'Liên kết (3)'},{k:'D',t:'Liên kết (4)'}], ans:'B', exp:'Liên kết peptide là liên kết C–N nằm trong nhóm –CO–NH– giữa hai đơn vị α-amino acid, tương ứng vị trí (2) trong hình.' },
+    { id:'c1_30', tab:'t1', num:'Câu 30', q:'Đặt glycine trong môi trường acid mạnh (pH khoảng 1 – 2), dưới tác dụng của điện trường. Khi đó, glycine dịch chuyển về', opts:[{k:'A',t:'Cực âm'},{k:'B',t:'Cực dương'},{k:'C',t:'Không dịch chuyển'},{k:'D',t:'Không xác định'}], ans:'A', exp:'Ở pH = 1–2, glycine tồn tại dạng cation H<sub>3</sub>N<sup>+</sup>–CH<sub>2</sub>–COOH mang điện dương nên di chuyển về cực âm (cathode).' },
+    { id:'c1_31', tab:'t1', num:'Câu 31', q:'Đặt lysine ở pH = 6 vào một điện trường. Khi đó, lysine dịch chuyển về', opts:[{k:'A',t:'Cực âm'},{k:'B',t:'Cực dương'},{k:'C',t:'Không dịch chuyển'},{k:'D',t:'Không xác định'}], ans:'A', exp:'Lysine có điểm đẳng điện pI ≈ 9,7 &gt; 6 nên ở pH = 6 tồn tại chủ yếu dạng cation, di chuyển về cực âm.' },
+    { id:'c1_32', tab:'t1', num:'Câu 32', q:'Đặt glutamic acid ở pH = 6 vào một điện trường. Khi đó, glutamic acid dịch chuyển về', opts:[{k:'A',t:'Cực âm'},{k:'B',t:'Cực dương'},{k:'C',t:'Không dịch chuyển'},{k:'D',t:'Không xác định'}], ans:'B', exp:'Glutamic acid có pI ≈ 3,2 &lt; 6 nên ở pH = 6 tồn tại chủ yếu dạng anion, di chuyển về cực dương.' },
+
+    // === CHỦ ĐỀ 2 (38 CÂU) ===
+    { id:'c2_1', tab:'t2', num:'Câu 1', q:'Polymer nào có cấu trúc mạch phân nhánh?', opts:[{k:'A',t:'Polyisoprene'},{k:'B',t:'PVC'},{k:'C',t:'Amylopectin'},{k:'D',t:'PE'}], ans:'C', exp:'Amylopectin (và glycogen) có cấu trúc mạch phân nhánh; PE, PVC và polyisoprene có mạch không phân nhánh (mạch thẳng).' },
+    { id:'c2_2', tab:'t2', num:'Câu 2', q:'Miêu tả <b>không</b> đúng về cấu trúc mạch của các polymer là', opts:[{k:'A',t:'Poly(vinyl chloride) có dạng mạch thẳng'},{k:'B',t:'Amylopectin có dạng mạch phân nhánh'},{k:'C',t:'Poly(vinyl acetate) có dạng mạch phân nhánh'},{k:'D',t:'Cao su lưu hóa có dạng mạng lưới không gian'}], ans:'C', exp:'Poly(vinyl acetate) có cấu trúc mạch không phân nhánh (mạch thẳng).' },
+    { id:'c2_3', tab:'t2', num:'Câu 3', q:'Phát biểu nào sau đây <b>không</b> đúng khi nói về polymer?', opts:[{k:'A',t:'Polyethylene là polymer tổng hợp'},{k:'B',t:'Nylon-6,6 thuộc loại polymer được điều chế từ phản ứng trùng ngưng'},{k:'C',t:'Tinh bột, cellulose là polymer thiên nhiên'},{k:'D',t:'Các loại tơ như tơ tằm, tơ nylon-6,6 đều là polymer thiên nhiên'}], ans:'D', exp:'Tơ tằm là polymer thiên nhiên, còn tơ nylon-6,6 là polymer tổng hợp.' },
+    { id:'c2_4', tab:'t2', num:'Câu 4', q:'Loại polymer nào có chứa nitrogen?', opts:[{k:'A',t:'Polystyrene'},{k:'B',t:'Polyisoprene'},{k:'C',t:'Nylon-6,6'},{k:'D',t:'Poly(vinyl chloride)'}], ans:'C', exp:'Nylon-6,6 là polyamide, trong mắt xích có nhóm –CO–NH– nên chứa nguyên tố nitrogen.' },
+    { id:'c2_5', tab:'t2', num:'Câu 5', q:'Phản ứng nCH<sub>2</sub>=CH–CH=CH<sub>2</sub> → (–CH<sub>2</sub>–CH=CH–CH<sub>2</sub>–)<sub>n</sub> (xúc tác, t°) dùng để điều chế polymer nào sau đây?', opts:[{k:'A',t:'Polypropylene'},{k:'B',t:'Polyethylene'},{k:'C',t:'Polystyrene'},{k:'D',t:'Polybuta-1,3-diene'}], ans:'D', exp:'Monomer là buta-1,3-diene nên polymer thu được là polybuta-1,3-diene (cao su buna).' },
+    { id:'c2_6', tab:'t2', num:'Câu 6', q:'PVC là chất rắn vô định hình, cách điện tốt, bền với acid, được dùng làm vật liệu cách điện, ống dẫn nước, vải che mưa,… PVC được tổng hợp trực tiếp từ monomer nào sau đây?', opts:[{k:'A',t:'Acrylonitrile'},{k:'B',t:'Vinyl chloride'},{k:'C',t:'Vinyl acetate'},{k:'D',t:'Propylene'}], ans:'B', exp:'PVC là poly(vinyl chloride), tổng hợp trực tiếp từ vinyl chloride (CH<sub>2</sub>=CH–Cl).' },
+    { id:'c2_7', tab:'t2', num:'Câu 7', q:'Phân tử polymer nào sau đây chỉ chứa hai loại nguyên tố?', opts:[{k:'A',t:'Poly(methyl methacrylate)'},{k:'B',t:'Poly(vinyl chloride)'},{k:'C',t:'Polyacrylonitrile'},{k:'D',t:'Polypropylene'}], ans:'D', exp:'Polypropylene chỉ gồm C và H. PMMA có thêm O, PVC có thêm Cl, polyacrylonitrile có thêm N.' },
+    { id:'c2_8', tab:'t2', num:'Câu 8', q:'Polypropylene là chất dẻo được sử dụng phổ biến thứ hai sau polyethylene. Trùng hợp chất nào sau đây thu được polypropylene?', opts:[{k:'A',t:'CH<sub>2</sub>=CH–Cl'},{k:'B',t:'CH<sub>2</sub>=CH<sub>2</sub>'},{k:'C',t:'CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>'},{k:'D',t:'CH<sub>2</sub>=CH–CH<sub>3</sub>'}], ans:'D', exp:'Polypropylene (PP) được trùng hợp từ propylene (CH<sub>2</sub>=CH–CH<sub>3</sub>).' },
+    { id:'c2_9', tab:'t2', num:'Câu 9', q:'Chất có thể trùng hợp tạo ra polymer là', opts:[{k:'A',t:'C<sub>2</sub>H<sub>5</sub>OH'},{k:'B',t:'CH<sub>3</sub>COOH'},{k:'C',t:'CH<sub>3</sub>–CH<sub>3</sub>'},{k:'D',t:'CH<sub>3</sub>–CH=CH<sub>2</sub>'}], ans:'D', exp:'Monomer trùng hợp cần có liên kết bội (như C=C) hoặc vòng kém bền; chỉ CH<sub>3</sub>–CH=CH<sub>2</sub> thỏa mãn.' },
+    { id:'c2_10', tab:'t2', num:'Câu 10', q:'Trùng hợp monomer CH<sub>2</sub>=CH–Cl thu được chất dẻo nào sau đây?', opts:[{k:'A',t:'PE'},{k:'B',t:'PP'},{k:'C',t:'PVC'},{k:'D',t:'PS'}], ans:'C', exp:'Vinyl chloride CH<sub>2</sub>=CH–Cl trùng hợp thành poly(vinyl chloride) (PVC).' },
+    { id:'c2_11', tab:'t2', num:'Câu 11', q:'Cao su buna-S (hay còn gọi là cao su SBR) là loại cao su tổng hợp được sử dụng rất phổ biến, ước tính 50% lốp xe được làm từ SBR. Thực hiện phản ứng trùng hợp các chất nào dưới đây thu được sản phẩm là cao su buna-S?', opts:[{k:'A',t:'CH<sub>2</sub>=CH–CH=CH<sub>2</sub> và C<sub>6</sub>H<sub>5</sub>–CH=CH<sub>2</sub>'},{k:'B',t:'CH<sub>2</sub>=CH–CH=CH<sub>2</sub> và sulfur'},{k:'C',t:'CH<sub>2</sub>=CH–CH=CH<sub>2</sub> và CH<sub>2</sub>=CH–Cl'},{k:'D',t:'CH<sub>2</sub>=CH–CH=CH<sub>2</sub> và CH<sub>2</sub>=CH–CN'}], ans:'A', exp:'Cao su buna-S là sản phẩm đồng trùng hợp giữa buta-1,3-diene và styrene (C<sub>6</sub>H<sub>5</sub>–CH=CH<sub>2</sub>).' },
+    { id:'c2_12', tab:'t2', num:'Câu 12', q:'Cao su lưu hóa thu được khi cho cao su tác dụng với chất nào sau đây?', opts:[{k:'A',t:'Sulfur (lưu huỳnh)'},{k:'B',t:'Na<sub>2</sub>SO<sub>3</sub>'},{k:'C',t:'Na<sub>2</sub>SO<sub>4</sub>'},{k:'D',t:'Styrene'}], ans:'A', exp:'Đun nóng cao su với sulfur (lưu huỳnh) tạo cầu nối disulfide –S–S– giữa các mạch polymer giúp cao su bền và đàn hồi tốt hơn.' },
+    { id:'c2_13', tab:'t2', num:'Câu 13', q:'Tơ sợi nào sau đây thuộc loại tơ tự nhiên?', opts:[{k:'A',t:'Sợi bông'},{k:'B',t:'Nitron'},{k:'C',t:'Nylon-6,6'},{k:'D',t:'Cellulose acetate'}], ans:'A', exp:'Sợi bông có nguồn gốc thiên nhiên; nitron và nylon-6,6 là tơ tổng hợp; cellulose acetate là tơ bán tổng hợp (nhân tạo).' },
+    { id:'c2_14', tab:'t2', num:'Câu 14', q:'Polymer nào sau đây <b>không</b> thuộc loại chất dẻo?', opts:[{k:'A',t:'Poly(methyl methacrylate)'},{k:'B',t:'Poly(vinyl chloride)'},{k:'C',t:'Polystyrene'},{k:'D',t:'Polybuta-1,3-diene'}], ans:'D', exp:'Polybuta-1,3-diene là cao su (vật liệu đàn hồi), không thuộc nhóm chất dẻo.' },
+    { id:'c2_15', tab:'t2', num:'Câu 15', q:'Quá trình lưu hóa cao su thuộc loại phản ứng', opts:[{k:'A',t:'Cắt mạch polymer'},{k:'B',t:'Tăng mạch polymer'},{k:'C',t:'Giữ nguyên mạch polymer'},{k:'D',t:'Phân hủy polymer'}], ans:'B', exp:'Các cầu nối –S–S– nối các mạch polymer lại với nhau tạo mạng lưới không gian, làm tăng chiều dài/kích thước mạch polymer.' },
+    { id:'c2_16', tab:'t2', num:'Câu 16', q:'Trùng hợp chất nào sau đây thu được polyacrylonitrile dùng để sản xuất tơ nitron?', opts:[{k:'A',t:'CH<sub>2</sub>=CH–Cl'},{k:'B',t:'CH<sub>2</sub>=CH–CN'},{k:'C',t:'CH<sub>2</sub>=CH<sub>2</sub>'},{k:'D',t:'CH<sub>2</sub>=CH–CH<sub>3</sub>'}], ans:'B', exp:'Acrylonitrile (CH<sub>2</sub>=CH–CN) trùng hợp thu được polyacrylonitrile (tơ nitron/olon).' },
+    { id:'c2_17', tab:'t2', num:'Câu 17', q:'Polymer nào sau đây thuộc loại polymer tổng hợp?', opts:[{k:'A',t:'Tinh bột'},{k:'B',t:'Tơ tằm'},{k:'C',t:'Polyethylene'},{k:'D',t:'Cao su thiên nhiên'}], ans:'C', exp:'Polyethylene được tổng hợp nhân tạo từ ethylene; tinh bột, tơ tằm và cao su thiên nhiên là polymer thiên nhiên.' },
+    { id:'c2_18', tab:'t2', num:'Câu 18', svg:SVG.t2_q18, cap:'Biểu tượng tái chế số 06 – PS', q:'Trên hộp xốp cách nhiệt, hộp đựng thức ăn mang về, cốc, chén đĩa dùng một lần,… thường được in kí hiệu PS (số 6 trong tam giác tái chế). Polymer dùng làm các đồ dùng đó được tổng hợp từ monomer nào sau đây?', opts:[{k:'A',t:'CH<sub>2</sub>=CH<sub>2</sub>'},{k:'B',t:'CH<sub>2</sub>=CH–CH<sub>3</sub>'},{k:'C',t:'CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>'},{k:'D',t:'CH<sub>2</sub>=CH–Cl'}], ans:'C', exp:'PS là polystyrene, được trùng hợp từ styrene (CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>).' },
+    { id:'c2_19', tab:'t2', num:'Câu 19', q:'Tên gọi của polymer có công thức (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub> là', opts:[{k:'A',t:'Poly(vinyl chloride)'},{k:'B',t:'Polyethylene'},{k:'C',t:'Poly(methyl methacrylate)'},{k:'D',t:'Polystyrene'}], ans:'B', exp:'Mắt xích –CH<sub>2</sub>–CH<sub>2</sub>– là của polyethylene (PE).' },
+    { id:'c2_20', tab:'t2', num:'Câu 20', q:'Chỉ ra các polymer thiên nhiên.', opts:[{k:'A',t:'Tinh bột, maltose, saccharose'},{k:'B',t:'Polycaproamide, cao su buna, tơ nylon-6,6'},{k:'C',t:'Cao su thiên nhiên, tinh bột, cellulose'},{k:'D',t:'Thủy tinh hữu cơ, tinh bột, cellulose'}], ans:'C', exp:'Cao su thiên nhiên, tinh bột và cellulose đều là polymer có sẵn trong tự nhiên (maltose và saccharose là disaccharide, không phải polymer).' },
+    { id:'c2_21', tab:'t2', num:'Câu 21', q:'Trong công nghiệp, người ta có thể điều chế poly(vinyl alcohol) bằng cách đun nóng PVC trong dung dịch kiềm, xảy ra phản ứng thay thế nhóm –Cl bằng nhóm –OH trên mạch polymer. Phản ứng trên thuộc loại phản ứng', opts:[{k:'A',t:'Giữ nguyên mạch polymer'},{k:'B',t:'Phân cắt mạch polymer'},{k:'C',t:'Oxi hóa – khử'},{k:'D',t:'Tăng mạch polymer'}], ans:'A', exp:'Phản ứng chỉ thay thế nhóm chức trên nhánh (–Cl thành –OH), giữ nguyên mạch chính carbon của polymer.' },
+    { id:'c2_22', tab:'t2', num:'Câu 22', q:'Tơ nitron (olon) là sản phẩm trùng hợp của monomer nào sau đây?', opts:[{k:'A',t:'CH<sub>2</sub>=CH–CN'},{k:'B',t:'CH<sub>3</sub>COO–CH=CH<sub>2</sub>'},{k:'C',t:'CH<sub>2</sub>=C(CH<sub>3</sub>)–COOCH<sub>3</sub>'},{k:'D',t:'CH<sub>2</sub>=CH–CH=CH<sub>2</sub>'}], ans:'A', exp:'Tơ nitron là polyacrylonitrile, điều chế bằng cách trùng hợp acrylonitrile CH<sub>2</sub>=CH–CN.' },
+    { id:'c2_23', tab:'t2', num:'Câu 23', q:'Loại cao su nào dưới đây là kết quả của phản ứng đồng trùng hợp?', opts:[{k:'A',t:'Cao su buna'},{k:'B',t:'Cao su buna-N'},{k:'C',t:'Cao su isoprene'},{k:'D',t:'Cao su chloroprene'}], ans:'B', exp:'Cao su buna-N được tổng hợp bằng phản ứng đồng trùng hợp buta-1,3-diene và acrylonitrile.' },
+    { id:'c2_24', tab:'t2', num:'Câu 24', q:'Polymer nào sau đây có cấu trúc mạng lưới không gian?', opts:[{k:'A',t:'PE'},{k:'B',t:'Amylopectin'},{k:'C',t:'PVC'},{k:'D',t:'Cao su lưu hóa'}], ans:'D', exp:'Cao su lưu hóa có các cầu nối –S–S– liên kết các mạch tạo mạng lưới không gian.' },
+    { id:'c2_25', tab:'t2', num:'Câu 25', svg:SVG.t2_q25, cap:'Biểu tượng tái chế số 05 – PP', q:'Polypropylene (PP) là chất dẻo thường được sử dụng để sản xuất các sản phẩm thiết bị y tế, đồ gia dụng,… Vật liệu chế tạo từ PP thường có kí hiệu 05 – PP. PP được tổng hợp từ monomer nào sau đây?', opts:[{k:'A',t:'CH<sub>2</sub>=CH<sub>2</sub>'},{k:'B',t:'CH<sub>2</sub>=CH–CN'},{k:'C',t:'CH<sub>3</sub>–CH=CH<sub>2</sub>'},{k:'D',t:'C<sub>6</sub>H<sub>5</sub>OH và HCHO'}], ans:'C', exp:'PP được trùng hợp từ propylene (CH<sub>3</sub>–CH=CH<sub>2</sub>).' },
+    { id:'c2_26', tab:'t2', num:'Câu 26', q:'Các polymer nào sau đây thuộc loại tơ nhân tạo?', opts:[{k:'A',t:'Tơ visco và tơ nylon-6,6'},{k:'B',t:'Tơ tằm và tơ nitron'},{k:'C',t:'Tơ nylon-6,6 và tơ capron'},{k:'D',t:'Tơ visco và tơ cellulose acetate'}], ans:'D', exp:'Tơ nhân tạo (bán tổng hợp) xuất phát từ polymer thiên nhiên (cellulose) được chế biến hóa học: tơ visco và tơ cellulose acetate.' },
+    { id:'c2_27', tab:'t2', num:'Câu 27', q:'Chất nào sau đây <b>không</b> tham gia phản ứng trùng hợp?', opts:[{k:'A',t:'CH<sub>2</sub>=CH<sub>2</sub>'},{k:'B',t:'CH<sub>3</sub>–CH<sub>3</sub>'},{k:'C',t:'CH<sub>2</sub>=CH–Cl'},{k:'D',t:'CH<sub>2</sub>=CH–CH=CH<sub>2</sub>'}], ans:'B', exp:'Ethane (CH<sub>3</sub>–CH<sub>3</sub>) là hydrocarbon no, chỉ có liên kết đơn nên không tham gia phản ứng trùng hợp.' },
+    { id:'c2_28', tab:'t2', num:'Câu 28', q:'Polymer X là chất rắn trong suốt, có khả năng cho ánh sáng truyền qua tốt nên được dùng chế tạo thủy tinh hữu cơ plexiglas. Tên gọi của X là', opts:[{k:'A',t:'Polyacrylonitrile'},{k:'B',t:'Poly(methyl methacrylate)'},{k:'C',t:'Polyethylene'},{k:'D',t:'Poly(vinyl chloride)'}], ans:'B', exp:'Poly(methyl methacrylate) (PMMA) trong suốt, cho ánh sáng truyền qua trên 90%, dùng làm thủy tinh hữu cơ plexiglas.' },
+    { id:'c2_29', tab:'t2', num:'Câu 29', q:'Bản chất của quá trình lưu hóa cao su là tạo ra', opts:[{k:'A',t:'Cầu nối –O–O–'},{k:'B',t:'Cầu nối –S–S–'},{k:'C',t:'Cầu nối –C–S–'},{k:'D',t:'Cầu nối –C–C–'}], ans:'B', exp:'Khi lưu hóa cao su với sulfur, các cầu nối disulfide –S–S– được hình thành liên kết các mạch cao su lại với nhau thành cấu trúc mạng lưới không gian bền và đàn hồi hơn.' },
+    { id:'c2_30', tab:'t2', num:'Câu 30', q:'Tính chất đặc trưng của cao su là', opts:[{k:'A',t:'Tính đàn hồi'},{k:'B',t:'Tính dẻo'},{k:'C',t:'Dễ tan trong nước'},{k:'D',t:'Dễ kéo thành sợi mảnh'}], ans:'A', exp:'Tính đàn hồi là đặc trưng tiêu biểu nhất của cao su.' },
+    { id:'c2_31', tab:'t2', num:'Câu 31', q:'Polymer có cấu trúc mạng không gian (mạng lưới) là', opts:[{k:'A',t:'PVC'},{k:'B',t:'Poly(urea–formaldehyde)'},{k:'C',t:'PE'},{k:'D',t:'Amylopectin'}], ans:'B', exp:'Poly(urea–formaldehyde) là polymer nhiệt rắn có cấu trúc mạng lưới không gian.' },
+    { id:'c2_32', tab:'t2', num:'Câu 32', q:'Poly(methyl methacrylate) (PMMA) cho ánh sáng truyền qua trên 90% nên được sử dụng làm thủy tinh hữu cơ. Thực hiện phản ứng trùng hợp monomer nào sau đây thu được PMMA?', opts:[{k:'A',t:'CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>'},{k:'B',t:'CH<sub>2</sub>=CH–COOCH<sub>3</sub>'},{k:'C',t:'CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>'},{k:'D',t:'CH<sub>2</sub>=CH–Cl'}], ans:'A', exp:'PMMA được trùng hợp từ methyl methacrylate: CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>.' },
+    { id:'c2_33', tab:'t2', num:'Câu 33', q:'Polymer nào sau đây trong thành phần hóa học chỉ có hai nguyên tố carbon và hydrogen?', opts:[{k:'A',t:'Poly(methyl methacrylate)'},{k:'B',t:'Poly(vinyl chloride)'},{k:'C',t:'Poly(phenol–formaldehyde)'},{k:'D',t:'Polystyrene'}], ans:'D', exp:'Polystyrene có công thức (–CH<sub>2</sub>–CH(C<sub>6</sub>H<sub>5</sub>)–)<sub>n</sub> nên chỉ gồm 2 nguyên tố C và H.' },
+    { id:'c2_34', tab:'t2', num:'Câu 34', q:'Phân tử polymer nào sau đây chỉ chứa hai loại nguyên tố?', opts:[{k:'A',t:'Poly(methyl methacrylate)'},{k:'B',t:'Poly(vinyl chloride)'},{k:'C',t:'Polyacrylonitrile'},{k:'D',t:'Polypropylene'}], ans:'D', exp:'Polypropylene (–CH<sub>2</sub>–CH(CH<sub>3</sub>)–)<sub>n</sub> chỉ chứa hai nguyên tố C và H.' },
+    { id:'c2_35', tab:'t2', num:'Câu 35', q:'Cao su Buna-S được điều chế bằng cách đồng trùng hợp', opts:[{k:'A',t:'Buta-1,3-diene và styrene'},{k:'B',t:'Buta-1,3-diene và sulfur'},{k:'C',t:'But-2-ene và styrene'},{k:'D',t:'Buta-1,3-diene và nitrile'}], ans:'A', exp:'Chữ S trong Buna-S là viết tắt của styrene, đồng trùng hợp cùng buta-1,3-diene.' },
+    { id:'c2_36', tab:'t2', num:'Câu 36', q:'Polymer nào sau đây được dùng làm chất dẻo?', opts:[{k:'A',t:'Polybuta-1,3-diene'},{k:'B',t:'Polyacrylonitrile'},{k:'C',t:'Cellulose'},{k:'D',t:'Polyethylene'}], ans:'D', exp:'Polyethylene (PE) là chất dẻo thông dụng nhất.' },
+    { id:'c2_37', tab:'t2', num:'Câu 37', q:'Tơ nitron dai, bền với nhiệt, giữ nhiệt tốt. Trùng hợp chất nào sau đây tạo thành polymer dùng để sản xuất tơ nitron?', opts:[{k:'A',t:'CH<sub>2</sub>=CH–CN'},{k:'B',t:'CH<sub>2</sub>=CH–CH<sub>3</sub>'},{k:'C',t:'H<sub>2</sub>N–(CH<sub>2</sub>)<sub>5</sub>–COOH'},{k:'D',t:'H<sub>2</sub>N–(CH<sub>2</sub>)<sub>6</sub>–NH<sub>2</sub>'}], ans:'A', exp:'Trùng hợp acrylonitrile (CH<sub>2</sub>=CH–CN) thu được polyacrylonitrile dùng làm tơ nitron.' },
+    { id:'c2_38', tab:'t2', num:'Câu 38', q:'Polymer nào sau đây có tên gọi "tơ nitron" hay "olon", được dùng dệt may quần áo ấm?', opts:[{k:'A',t:'Poly(methyl methacrylate)'},{k:'B',t:'Polyacrylonitrile'},{k:'C',t:'Poly(vinyl chloride)'},{k:'D',t:'Poly(phenol–formaldehyde)'}], ans:'B', exp:'Polyacrylonitrile bền, giữ nhiệt tốt nên được kéo sợi dệt len/quần áo ấm với tên gọi tơ nitron hay olon.' },
+
+    // === CHỦ ĐỀ 3 (50 CÂU) ===
+    { id:'c3_1', tab:'t3', num:'Câu 1', q:'Dựa vào thế điện cực chuẩn của các cặp oxi hóa – khử: E°(Mg<sup>2+</sup>/Mg) = −2,37 V; E°(Zn<sup>2+</sup>/Zn) = −0,76 V; E°(Al<sup>3+</sup>/Al) = −1,66 V; E°(Fe<sup>2+</sup>/Fe) = −0,44 V; E°(Cu<sup>2+</sup>/Cu) = +0,34 V. Chọn cách sắp xếp các kim loại Al, Cu, Fe, Mg và Zn theo thứ tự giảm dần mức độ hoạt động.', opts:[{k:'A',t:'Mg, Zn, Al, Fe, Cu'},{k:'B',t:'Mg, Fe, Al, Zn, Cu'},{k:'C',t:'Mg, Al, Zn, Fe, Cu'},{k:'D',t:'Mg, Al, Fe, Zn, Cu'}], ans:'C', exp:'Thế điện cực chuẩn càng âm thì tính khử càng mạnh: −2,37 &lt; −1,66 &lt; −0,76 &lt; −0,44 &lt; +0,34 ⇒ Mg &gt; Al &gt; Zn &gt; Fe &gt; Cu.' },
+    { id:'c3_2', tab:'t3', num:'Câu 2', q:'Phản ứng X + Y<sup>2+</sup> → X<sup>2+</sup> + Y sẽ tự xảy ra nếu X và Y lần lượt là các chất nào sau đây?', opts:[{k:'A',t:'Ni và Fe'},{k:'B',t:'Ni và Zn'},{k:'C',t:'Fe và Zn'},{k:'D',t:'Zn và Ni'}], ans:'D', exp:'Phản ứng tự xảy ra khi X có tính khử mạnh hơn Y. E°(Zn<sup>2+</sup>/Zn) = −0,76 V &lt; E°(Ni<sup>2+</sup>/Ni) = −0,26 V nên Zn đẩy được Ni<sup>2+</sup>.' },
+    { id:'c3_3', tab:'t3', num:'Câu 3', q:'Một pin Galvani Mg – Cu có sức điện động chuẩn bằng 2,696 V. Biết E°(Cu<sup>2+</sup>/Cu) = 0,340 V. Thế điện cực chuẩn E°(Mg<sup>2+</sup>/Mg) là', opts:[{k:'A',t:'2,300 V'},{k:'B',t:'−2,356 V'},{k:'C',t:'3,260 V'},{k:'D',t:'−3,260 V'}], ans:'B', exp:'E°<sub>pin</sub> = E°(Cu<sup>2+</sup>/Cu) − E°(Mg<sup>2+</sup>/Mg) ⇒ E°(Mg<sup>2+</sup>/Mg) = 0,340 − 2,696 = −2,356 V.' },
+    { id:'c3_4', tab:'t3', num:'Câu 4', q:'Trong pin Galvani, nếu rút cầu muối ra thì hiệu điện thế giữa hai điện cực của pin sẽ', opts:[{k:'A',t:'Bằng 0'},{k:'B',t:'Không thay đổi'},{k:'C',t:'Tăng từ từ'},{k:'D',t:'Giảm từ từ'}], ans:'A', exp:'Cầu muối khép kín mạch điện và cân bằng điện tích; rút cầu muối làm hở mạch nên hiệu điện thế bằng 0.' },
+    { id:'c3_5', tab:'t3', num:'Câu 5', q:'Một pin Galvani Al – Ag có sức điện động chuẩn bằng 2,459 V. Biết E°(Ag<sup>+</sup>/Ag) = 0,799 V. Vậy thế điện cực chuẩn E°(Al<sup>3+</sup>/Al) là', opts:[{k:'A',t:'1,66 V'},{k:'B',t:'−3,258 V'},{k:'C',t:'3,258 V'},{k:'D',t:'−1,66 V'}], ans:'D', exp:'E°(Al<sup>3+</sup>/Al) = E°(Ag<sup>+</sup>/Ag) − E°<sub>pin</sub> = 0,799 − 2,459 = −1,66 V.' },
+    { id:'c3_6', tab:'t3', num:'Câu 6', q:'Cho E°(Zn<sup>2+</sup>/Zn) = −0,763 V và E°(Fe<sup>2+</sup>/Fe) = −0,440 V. Sức điện động chuẩn của một pin Galvani được tạo thành từ hai cặp oxi hóa – khử Zn<sup>2+</sup>/Zn và Fe<sup>2+</sup>/Fe là', opts:[{k:'A',t:'−0,323 V'},{k:'B',t:'−1,170 V'},{k:'C',t:'0,323 V'},{k:'D',t:'1,170 V'}], ans:'C', exp:'E°<sub>pin</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> = (−0,440) − (−0,763) = +0,323 V.' },
+    { id:'c3_7', tab:'t3', num:'Câu 7', q:'Cho E°(Ni<sup>2+</sup>/Ni) = −0,26 V và E°(Pb<sup>2+</sup>/Pb) = −0,13 V. Sức điện động chuẩn của một pin Galvani được tạo thành từ hai cặp oxi hóa – khử Ni<sup>2+</sup>/Ni và Pb<sup>2+</sup>/Pb là', opts:[{k:'A',t:'−0,39 V'},{k:'B',t:'−0,13 V'},{k:'C',t:'0,39 V'},{k:'D',t:'0,13 V'}], ans:'D', exp:'E°<sub>pin</sub> = (−0,13) − (−0,26) = +0,13 V.' },
+    { id:'c3_8', tab:'t3', num:'Câu 8', q:'Khi điện phân muối NaCl nóng chảy, quá trình nào xảy ra ở anode?', opts:[{k:'A',t:'Sự khử ion Na<sup>+</sup>'},{k:'B',t:'Sự oxi hóa ion Cl<sup>−</sup>'},{k:'C',t:'Sự oxi hóa ion Na<sup>+</sup>'},{k:'D',t:'Sự khử ion Cl<sup>−</sup>'}], ans:'B', exp:'Ở anode xảy ra quá trình oxi hóa anion: 2Cl<sup>−</sup> → Cl<sub>2</sub> + 2e.' },
+    { id:'c3_9', tab:'t3', num:'Câu 9', q:'Điện phân dung dịch nước của hỗn hợp các chất Cu(NO<sub>3</sub>)<sub>2</sub>, AgNO<sub>3</sub>, Hg(NO<sub>3</sub>)<sub>2</sub> và Mg(NO<sub>3</sub>)<sub>2</sub> với điện cực trơ, các chất đều có nồng độ 1 M. Thứ tự các kim loại được giải phóng ở cathode là', opts:[{k:'A',t:'Ag, Hg, Cu'},{k:'B',t:'Hg, Ag, Cu'},{k:'C',t:'Ag, Hg, Cu, Mg'},{k:'D',t:'Mg, Cu, Hg, Ag'}], ans:'B', exp:'Ion có thế điện cực chuẩn lớn hơn bị khử trước: E°(Hg<sup>2+</sup>/Hg) = +0,85 V &gt; E°(Ag<sup>+</sup>/Ag) = +0,80 V &gt; E°(Cu<sup>2+</sup>/Cu) = +0,34 V. Ion Mg<sup>2+</sup> không bị khử trong dung dịch nước.' },
+    { id:'c3_10', tab:'t3', num:'Câu 10', q:'Điện phân dung dịch sodium sulfate với điện cực trơ. Sản phẩm ở cathode và anode lần lượt là', opts:[{k:'A',t:'H<sub>2</sub> và O<sub>2</sub>'},{k:'B',t:'O<sub>2</sub> và H<sub>2</sub>'},{k:'C',t:'O<sub>2</sub> và Na'},{k:'D',t:'O<sub>2</sub> và SO<sub>2</sub>'}], ans:'A', exp:'Na<sup>+</sup> và SO<sub>4</sub><sup>2−</sup> không bị điện phân trong dung dịch, thực chất là điện phân nước: cathode sinh H<sub>2</sub>, anode sinh O<sub>2</sub>.' },
+    { id:'c3_11', tab:'t3', num:'Câu 11', q:'Trong quá trình điện phân, 1 mol Cr được điện phân từ ion Cr<sup>3+</sup> cần bao nhiêu mol electron?', opts:[{k:'A',t:'3'},{k:'B',t:'2'},{k:'C',t:'1'},{k:'D',t:'6'}], ans:'A', exp:'Cr<sup>3+</sup> + 3e → Cr nên cần 3 mol electron cho 1 mol Cr.' },
+    { id:'c3_12', tab:'t3', num:'Câu 12', q:'Điện phân dung dịch silver nitrate với điện cực trơ. Sản phẩm ở cathode và anode lần lượt là', opts:[{k:'A',t:'H<sub>2</sub> và O<sub>2</sub>'},{k:'B',t:'O<sub>2</sub> và H<sub>2</sub>'},{k:'C',t:'O<sub>2</sub> và Ag'},{k:'D',t:'Ag và O<sub>2</sub>'}], ans:'D', exp:'Cathode: Ag<sup>+</sup> + 1e → Ag; Anode: 2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e.' },
+    { id:'c3_13', tab:'t3', num:'Câu 13', q:'Cho biết thế điện cực chuẩn của các cặp oxi hóa – khử Mg<sup>2+</sup>/Mg, Zn<sup>2+</sup>/Zn, Cu<sup>2+</sup>/Cu, Ag<sup>+</sup>/Ag, Hg<sup>2+</sup>/Hg lần lượt là −2,37 V; −0,76 V; 0,34 V; 0,8 V; 0,85 V. E°<sub>pin</sub> = 3,22 V là sức điện động chuẩn của pin nào trong các pin sau?', opts:[{k:'A',t:'Zn – Ag'},{k:'B',t:'Mg – Zn'},{k:'C',t:'Zn – Hg'},{k:'D',t:'Mg – Hg'}], ans:'D', exp:'E°(Mg – Hg) = 0,85 − (−2,37) = 3,22 V.' },
+    { id:'c3_14', tab:'t3', num:'Câu 14', q:'Cho biết thế điện cực chuẩn của các cặp oxi hóa – khử Mg<sup>2+</sup>/Mg, Zn<sup>2+</sup>/Zn, Cu<sup>2+</sup>/Cu, Ag<sup>+</sup>/Ag, Hg<sup>2+</sup>/Hg lần lượt là −2,37 V; −0,76 V; 0,34 V; 0,8 V; 0,85 V. E°<sub>pin</sub> = 1,56 V là sức điện động chuẩn của pin nào trong các pin sau?', opts:[{k:'A',t:'Zn – Ag'},{k:'B',t:'Mg – Zn'},{k:'C',t:'Zn – Hg'},{k:'D',t:'Mg – Hg'}], ans:'A', exp:'E°(Zn – Ag) = 0,80 − (−0,76) = 1,56 V.' },
+    { id:'c3_15', tab:'t3', num:'Câu 15', q:'Cho biết thế điện cực chuẩn của các cặp oxi hóa – khử Mg<sup>2+</sup>/Mg, Zn<sup>2+</sup>/Zn, Cu<sup>2+</sup>/Cu, Ag<sup>+</sup>/Ag, Hg<sup>2+</sup>/Hg lần lượt là −2,37 V; −0,76 V; 0,34 V; 0,8 V; 0,85 V. E°<sub>pin</sub> = 1,61 V là sức điện động chuẩn của pin nào trong các pin sau?', opts:[{k:'A',t:'Zn – Ag'},{k:'B',t:'Mg – Zn'},{k:'C',t:'Ag – Hg'},{k:'D',t:'Mg – Hg'}], ans:'B', exp:'E°(Mg – Zn) = (−0,76) − (−2,37) = 1,61 V.' },
+    { id:'c3_16', tab:'t3', num:'Câu 16', q:'Khi điện phân dung dịch NaCl có màng ngăn, các chất được tạo ra ở anode (cực dương) và cathode (cực âm) lần lượt là', opts:[{k:'A',t:'Cl<sub>2</sub> và NaOH, H<sub>2</sub>'},{k:'B',t:'Na và Cl<sub>2</sub>'},{k:'C',t:'Cl<sub>2</sub> và Na'},{k:'D',t:'NaOH và H<sub>2</sub>'}], ans:'A', exp:'Anode: 2Cl<sup>−</sup> → Cl<sub>2</sub> + 2e; Cathode: 2H<sub>2</sub>O + 2e → H<sub>2</sub> + 2OH<sup>−</sup> (tạo NaOH).' },
+    { id:'c3_17', tab:'t3', num:'Câu 17', q:'Điện phân dung dịch hỗn hợp gồm HCl và CuSO<sub>4</sub> có cùng nồng độ. Các chất được tạo ra đầu tiên ở anode (cực dương) và ở cathode (cực âm) lần lượt là', opts:[{k:'A',t:'Cl<sub>2</sub> và H<sub>2</sub>'},{k:'B',t:'Cl<sub>2</sub> và Cu'},{k:'C',t:'O<sub>2</sub> và Cu'},{k:'D',t:'O<sub>2</sub> và H<sub>2</sub>'}], ans:'B', exp:'Anode: Cl<sup>−</sup> bị oxi hóa trước nước tạo Cl<sub>2</sub>. Cathode: Cu<sup>2+</sup> có tính oxi hóa mạnh hơn H<sup>+</sup> nên bị khử trước tạo Cu.' },
+    { id:'c3_18', tab:'t3', num:'Câu 18', q:'Khi điện phân dung dịch CuSO<sub>4</sub>, ion nào sẽ điện phân đầu tiên ở cathode?', opts:[{k:'A',t:'Cu<sup>2+</sup>'},{k:'B',t:'H<sup>+</sup> (của nước)'},{k:'C',t:'SO<sub>4</sub><sup>2−</sup>'},{k:'D',t:'OH<sup>−</sup> (của nước)'}], ans:'A', exp:'Cu<sup>2+</sup> có tính oxi hóa mạnh hơn H<sub>2</sub>O nên bị khử trước ở cathode.' },
+    { id:'c3_19', tab:'t3', num:'Câu 19', q:'Trong một dung dịch có đồng thời các ion kim loại Fe<sup>2+</sup>, Cu<sup>2+</sup>, Ag<sup>+</sup>, Zn<sup>2+</sup>. Ở cathode ion nào điện phân đầu tiên?', opts:[{k:'A',t:'Fe<sup>2+</sup>'},{k:'B',t:'Cu<sup>2+</sup>'},{k:'C',t:'Ag<sup>+</sup>'},{k:'D',t:'Zn<sup>2+</sup>'}], ans:'C', exp:'Ag<sup>+</sup> có thế điện cực chuẩn lớn nhất (+0,80 V), tính oxi hóa mạnh nhất nên bị khử đầu tiên.' },
+    { id:'c3_20', tab:'t3', num:'Câu 20', q:'Cho sức điện động chuẩn của các pin điện hóa: E°(Cu–X) = 0,46 V; E°(Y–Cu) = 1,1 V; E°(Z–Cu) = 0,47 V. Biết X, Y, Z là ba kim loại. Dãy các kim loại sắp xếp theo chiều tăng dần tính khử từ trái sang phải là', opts:[{k:'A',t:'Z, Y, Cu, X'},{k:'B',t:'X, Cu, Z, Y'},{k:'C',t:'Y, Z, Cu, X'},{k:'D',t:'X, Cu, Y, Z'}], ans:'B', exp:'E°(X) = 0,34 + 0,46 = +0,80 V; E°(Z) = 0,34 − 0,47 = −0,13 V; E°(Y) = 0,34 − 1,1 = −0,76 V. Tính khử tăng khi E° giảm: X &lt; Cu &lt; Z &lt; Y.' },
+    { id:'c3_21', tab:'t3', num:'Câu 21', q:'Cho biết thế điện cực chuẩn của các cặp oxi hóa – khử Mg<sup>2+</sup>/Mg, Zn<sup>2+</sup>/Zn, Cu<sup>2+</sup>/Cu, Pb<sup>2+</sup>/Pb lần lượt là −2,37 V; −0,76 V; 0,34 V; −0,13 V. Pin điện hóa có sức điện động chuẩn bằng 0,63 V được cấu tạo bởi hai cặp oxi hóa – khử nào sau đây?', opts:[{k:'A',t:'Pb<sup>2+</sup>/Pb và Cu<sup>2+</sup>/Cu'},{k:'B',t:'Zn<sup>2+</sup>/Zn và Pb<sup>2+</sup>/Pb'},{k:'C',t:'Zn<sup>2+</sup>/Zn và Cu<sup>2+</sup>/Cu'},{k:'D',t:'Mg<sup>2+</sup>/Mg và Zn<sup>2+</sup>/Zn'}], ans:'B', exp:'(−0,13) − (−0,76) = 0,63 V.' },
+    { id:'c3_22', tab:'t3', num:'Câu 22', q:'Ở 25 °C, thế điện cực chuẩn của cặp Ni<sup>2+</sup>/Ni là −0,26 V, cặp Ag<sup>+</sup>/Ag là 0,8 V. Tính sức điện động của pin điện hóa Ni – Ag.', opts:[{k:'A',t:'1,86 V'},{k:'B',t:'1,06 V'},{k:'C',t:'1,34 V'},{k:'D',t:'0,54 V'}], ans:'B', exp:'E°<sub>pin</sub> = 0,80 − (−0,26) = 1,06 V.' },
+    { id:'c3_23', tab:'t3', num:'Câu 23', q:'Tính thế điện cực chuẩn E° của cặp oxi hóa – khử Cr<sup>3+</sup>/Cr, biết sức điện động chuẩn của pin điện hóa Cr – Ni là +0,48 V và E°(Ni<sup>2+</sup>/Ni) = −0,26 V.', opts:[{k:'A',t:'0,28 V'},{k:'B',t:'−0,28 V'},{k:'C',t:'0,74 V'},{k:'D',t:'−0,74 V'}], ans:'D', exp:'Cr là anode: E°(Cr<sup>3+</sup>/Cr) = −0,26 − 0,48 = −0,74 V.' },
+    { id:'c3_24', tab:'t3', num:'Câu 24', q:'Quá trình điện phân dung dịch NaCl điện cực trơ, có màng ngăn, ở cực âm (cathode) xảy ra', opts:[{k:'A',t:'Sự khử H<sub>2</sub>O'},{k:'B',t:'Ion hóa Na<sup>+</sup>'},{k:'C',t:'Sự oxi hóa H<sub>2</sub>O'},{k:'D',t:'Sự oxi hóa Na<sup>+</sup>'}], ans:'A', exp:'Ở cathode, nước bị khử: 2H<sub>2</sub>O + 2e → H<sub>2</sub> + 2OH<sup>−</sup>.' },
+    { id:'c3_25', tab:'t3', num:'Câu 25', q:'Trong pin Galvani Zn–Cu', opts:[{k:'A',t:'Điện cực cathode là Zn'},{k:'B',t:'Điện cực anode là Zn'},{k:'C',t:'Điện cực âm là Cu'},{k:'D',t:'Điện cực anode là Cu'}], ans:'B', exp:'Zn có tính khử mạnh hơn Cu nên Zn là anode (cực âm).' },
+    { id:'c3_26', tab:'t3', num:'Câu 26', q:'Có 4 dung dịch AgNO<sub>3</sub>, KNO<sub>3</sub>, CuCl<sub>2</sub>, ZnSO<sub>4</sub>. Khi điện phân với điện cực trơ, dung dịch muối nào khi điện phân có khí thoát ra ở cathode và anode, ngay từ lúc đầu điện phân?', opts:[{k:'A',t:'KNO<sub>3</sub>'},{k:'B',t:'CuCl<sub>2</sub>'},{k:'C',t:'ZnSO<sub>4</sub>'},{k:'D',t:'AgNO<sub>3</sub>'}], ans:'A', exp:'K<sup>+</sup> và NO<sub>3</sub><sup>−</sup> không bị điện phân, thực chất điện phân nước nên thoát H<sub>2</sub> (cathode) và O<sub>2</sub> (anode) ngay từ đầu.' },
+    { id:'c3_27', tab:'t3', num:'Câu 27', q:'Phản ứng xảy ra trong pin Galvani Zn – Cu là: Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s). Quá trình xảy ra tại anode (hay cực âm) của pin là', opts:[{k:'A',t:'Zn<sup>2+</sup>(aq) + 2e → Zn'},{k:'B',t:'Cu(s) → Cu<sup>2+</sup>(aq) + 2e'},{k:'C',t:'Cu<sup>2+</sup>(aq) + 2e → Cu(s)'},{k:'D',t:'Zn(s) → Zn<sup>2+</sup>(aq) + 2e'}], ans:'D', exp:'Tại anode luôn xảy ra quá trình oxi hóa: Zn nhường 2e tạo ion Zn<sup>2+</sup>.' },
+    { id:'c3_28', tab:'t3', num:'Câu 28', q:'Quá trình điện phân dung dịch KCl (điện cực trơ) ở anode xảy ra', opts:[{k:'A',t:'Sự khử ion K<sup>+</sup>'},{k:'B',t:'Sự oxi hóa Cl<sup>−</sup>'},{k:'C',t:'Sự oxi hóa K<sup>+</sup>'},{k:'D',t:'Sự khử Cl<sup>−</sup>'}], ans:'B', exp:'Ở anode, ion Cl<sup>−</sup> bị oxi hóa: 2Cl<sup>−</sup> → Cl<sub>2</sub> + 2e.' },
+    { id:'c3_29', tab:'t3', num:'Câu 29', q:'Điện phân chất nào sau đây để thu được khí H<sub>2</sub> ở cathode ngay khi điện phân?', opts:[{k:'A',t:'Dung dịch Pb(NO<sub>3</sub>)<sub>2</sub>'},{k:'B',t:'Dung dịch AgNO<sub>3</sub>'},{k:'C',t:'Dung dịch CuSO<sub>4</sub>'},{k:'D',t:'Dung dịch NaCl'}], ans:'D', exp:'Na<sup>+</sup> không bị khử trong dung dịch nước nên nước bị khử ngay từ đầu tạo khí H<sub>2</sub>.' },
+    { id:'c3_30', tab:'t3', num:'Câu 30', q:'Quá trình điện phân dung dịch CuCl<sub>2</sub> (điện cực trơ) ở anode xảy ra', opts:[{k:'A',t:'Sự khử ion Cu<sup>2+</sup>'},{k:'B',t:'Sự oxi hóa Cl<sup>−</sup>'},{k:'C',t:'Sự oxi hóa Cu<sup>2+</sup>'},{k:'D',t:'Sự khử Cl<sup>−</sup>'}], ans:'B', exp:'Ở anode, Cl<sup>−</sup> bị oxi hóa tạo Cl<sub>2</sub>; ở cathode, Cu<sup>2+</sup> bị khử tạo Cu.' },
+    { id:'c3_31', tab:'t3', num:'Câu 31', q:'Quá trình điện phân nóng chảy NaCl (điện cực trơ) ở cathode xảy ra', opts:[{k:'A',t:'Sự khử ion Na<sup>+</sup>'},{k:'B',t:'Sự oxi hóa Cl<sup>−</sup>'},{k:'C',t:'Sự oxi hóa Na<sup>+</sup>'},{k:'D',t:'Sự khử Cl<sup>−</sup>'}], ans:'A', exp:'Khi nóng chảy chỉ có Na<sup>+</sup> và Cl<sup>−</sup>; ở cathode: Na<sup>+</sup> + 1e → Na.' },
+    { id:'c3_32', tab:'t3', num:'Câu 32', q:'Trong quá trình điện phân dung dịch AgNO<sub>3</sub> (điện cực trơ), ở anode xảy ra quá trình nào sau đây?', opts:[{k:'A',t:'Ag → Ag<sup>+</sup> + 1e'},{k:'B',t:'Ag<sup>+</sup> → Ag + 1e'},{k:'C',t:'2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e'},{k:'D',t:'2H<sub>2</sub>O + 2e → 2OH<sup>−</sup> + H<sub>2</sub>'}], ans:'C', exp:'NO<sub>3</sub><sup>−</sup> không bị oxi hóa nên nước bị oxi hóa ở anode sinh O<sub>2</sub>.' },
+    { id:'c3_33', tab:'t3', num:'Câu 33', q:'Cho các dung dịch HCl, CuCl<sub>2</sub>, FeCl<sub>3</sub>, thứ tự điện phân ở cathode là', opts:[{k:'A',t:'Fe<sup>3+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>, Fe<sup>2+</sup>, H<sub>2</sub>O'},{k:'B',t:'Cu<sup>2+</sup>, H<sup>+</sup>, Fe<sup>3+</sup>, H<sub>2</sub>O'},{k:'C',t:'Fe<sup>3+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>, H<sub>2</sub>O'},{k:'D',t:'Fe<sup>3+</sup>, Fe<sup>2+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>, H<sub>2</sub>O'}], ans:'A', exp:'Theo chiều giảm tính oxi hóa: Fe<sup>3+</sup> (về Fe<sup>2+</sup>) → Cu<sup>2+</sup> → H<sup>+</sup> → Fe<sup>2+</sup> (về Fe) → H<sub>2</sub>O.' },
+    { id:'c3_34', tab:'t3', num:'Câu 34', q:'Trong quá trình điện phân dung dịch CuCl<sub>2</sub> (điện cực trơ)', opts:[{k:'A',t:'Cu<sup>2+</sup> nhường electron ở anode'},{k:'B',t:'Cu<sup>2+</sup> nhận electron ở cathode'},{k:'C',t:'Ion Cl<sup>−</sup> nhận electron ở anode'},{k:'D',t:'Ion Cl<sup>−</sup> nhường electron ở cathode'}], ans:'B', exp:'Cu<sup>2+</sup> + 2e → Cu tại cathode; Cl<sup>−</sup> nhường electron tại anode.' },
+    { id:'c3_35', tab:'t3', num:'Câu 35', q:'Điện phân dung dịch hỗn hợp gồm AgNO<sub>3</sub>, Cu(NO<sub>3</sub>)<sub>2</sub>, Fe(NO<sub>3</sub>)<sub>3</sub>. Các chất lần lượt xuất hiện ở cathode theo thứ tự là', opts:[{k:'A',t:'H<sub>2</sub> – Cu – Ag'},{k:'B',t:'Cu – Ag – Fe'},{k:'C',t:'Ag – Cu – Fe'},{k:'D',t:'Ag – Cu – H<sub>2</sub>'}], ans:'C', exp:'Các kim loại lần lượt bám trên cathode theo thứ tự giảm dần tính oxi hóa: Ag, Cu, Fe.' },
+    { id:'c3_36', tab:'t3', num:'Câu 36', q:'Khi pin điện hóa Zn – Cu hoạt động, phản ứng nào sau đây xảy ra ở cathode?', opts:[{k:'A',t:'Cu<sup>2+</sup> + 2e → Cu'},{k:'B',t:'Zn<sup>2+</sup> + 2e → Zn'},{k:'C',t:'Cu → Cu<sup>2+</sup> + 2e'},{k:'D',t:'Zn → Zn<sup>2+</sup> + 2e'}], ans:'A', exp:'Cathode là cực dương nơi xảy ra sự khử Cu<sup>2+</sup> + 2e → Cu.' },
+    { id:'c3_37', tab:'t3', num:'Câu 37', q:'Trong quá trình điện phân, ở cathode xảy ra', opts:[{k:'A',t:'Quá trình khử'},{k:'B',t:'Cả quá trình khử và quá trình oxi hóa'},{k:'C',t:'Quá trình oxi hóa'},{k:'D',t:'Quá trình oxi hóa kim loại'}], ans:'A', exp:'Ở cathode luôn xảy ra quá trình khử (nhận electron).' },
+    { id:'c3_38', tab:'t3', num:'Câu 38', q:'Cho biết quá trình Cu → Cu<sup>2+</sup> + 2e xảy ra khi ghép điện cực Cu với điện cực nào sau đây?', opts:[{k:'A',t:'Cực Ni'},{k:'B',t:'Cực Zn'},{k:'C',t:'Cực Hg'},{k:'D',t:'Cực Mn'}], ans:'C', exp:'Để Cu đóng vai trò anode (bị oxi hóa), kim loại ghép cùng phải có E° lớn hơn Cu (+0,34 V), đó là Hg (+0,85 V).' },
+    { id:'c3_39', tab:'t3', num:'Câu 39', q:'Khi điện phân dung dịch chứa CuSO<sub>4</sub> và NaCl, tại cathode sẽ thu được sản phẩm nào sau đây?', opts:[{k:'A',t:'Thu được Cu'},{k:'B',t:'Ban đầu thu được H<sub>2</sub>, sau đó thu được Cu'},{k:'C',t:'Ban đầu thu được Cu, sau đó thu được Na'},{k:'D',t:'Ban đầu thu được Cu, sau đó thu được H<sub>2</sub>'}], ans:'D', exp:'Cu<sup>2+</sup> bị khử trước tạo Cu; khi hết Cu<sup>2+</sup> thì nước bị khử sinh khí H<sub>2</sub>.' },
+    { id:'c3_40', tab:'t3', num:'Câu 40', q:'Điện phân dung dịch chứa các ion Cu<sup>2+</sup>, Fe<sup>3+</sup>, H<sup>+</sup>, NO<sub>3</sub><sup>−</sup>. Trên cathode xảy ra quá trình khử ion theo thứ tự nào sau đây?', opts:[{k:'A',t:'Cu<sup>2+</sup>, Fe<sup>3+</sup>, H<sup>+</sup>'},{k:'B',t:'Fe<sup>3+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>'},{k:'C',t:'Fe<sup>3+</sup>, H<sup>+</sup>, Cu<sup>2+</sup>'},{k:'D',t:'Cu<sup>2+</sup>, H<sup>+</sup>, Fe<sup>3+</sup>'}], ans:'B', exp:'Thứ tự giảm dần tính oxi hóa: Fe<sup>3+</sup> (+0,77 V) &gt; Cu<sup>2+</sup> (+0,34 V) &gt; H<sup>+</sup> (0 V).' },
+    { id:'c3_41', tab:'t3', num:'Câu 41', q:'Phản ứng nào xảy ra ở cathode trong quá trình điện phân MgCl<sub>2</sub> nóng chảy?', opts:[{k:'A',t:'Sự oxi hóa ion Mg<sup>2+</sup>'},{k:'B',t:'Sự khử ion Mg<sup>2+</sup>'},{k:'C',t:'Sự oxi hóa ion Cl<sup>−</sup>'},{k:'D',t:'Sự khử ion Cl<sup>−</sup>'}], ans:'B', exp:'Ở cathode: Mg<sup>2+</sup> + 2e → Mg (quá trình khử ion Mg<sup>2+</sup>).' },
+    { id:'c3_42', tab:'t3', num:'Câu 42', q:'Trong quá trình điện phân, các anion di chuyển về', opts:[{k:'A',t:'Anode, ở đây chúng bị khử'},{k:'B',t:'Cathode, ở đây chúng bị oxi hóa'},{k:'C',t:'Cathode, ở đây chúng bị khử'},{k:'D',t:'Anode, ở đây chúng bị oxi hóa'}], ans:'D', exp:'Anion mang điện âm di chuyển về cực dương (anode) và nhường electron (bị oxi hóa).' },
+    { id:'c3_43', tab:'t3', num:'Câu 43', q:'Trong quá trình điện phân dung dịch NiCl<sub>2</sub> bằng điện cực trơ thì', opts:[{k:'A',t:'Ion Ni<sup>2+</sup> nhận electron ở cathode'},{k:'B',t:'Ion Cl<sup>−</sup> nhường electron ở cathode'},{k:'C',t:'Ion Cl<sup>−</sup> nhận electron ở cathode'},{k:'D',t:'Ion Ni<sup>2+</sup> nhường electron ở anode'}], ans:'A', exp:'Ni<sup>2+</sup> + 2e → Ni tại cathode; 2Cl<sup>−</sup> → Cl<sub>2</sub> + 2e tại anode.' },
+    { id:'c3_44', tab:'t3', num:'Câu 44', q:'Khi điện phân dung dịch KCl và dung dịch CuCl<sub>2</sub> bằng điện cực trơ, ở điện cực dương (anode) đều xảy ra quá trình đầu tiên là', opts:[{k:'A',t:'Cu<sup>2+</sup> + 2e → Cu'},{k:'B',t:'2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e'},{k:'C',t:'2Cl<sup>−</sup> → Cl<sub>2</sub> + 2e'},{k:'D',t:'2H<sub>2</sub>O + 2e → H<sub>2</sub> + 2OH<sup>−</sup>'}], ans:'C', exp:'Cả hai dung dịch đều có ion Cl<sup>−</sup> bị oxi hóa trước nước ở anode.' },
+    { id:'c3_45', tab:'t3', num:'Câu 45', q:'Trong quá trình điện phân dung dịch KCl, quá trình nào sau đây xảy ra ở cực dương (anode)?', opts:[{k:'A',t:'Ion Cl<sup>−</sup> bị oxi hóa'},{k:'B',t:'Ion Cl<sup>−</sup> bị khử'},{k:'C',t:'Ion K<sup>+</sup> bị khử'},{k:'D',t:'Ion K<sup>+</sup> bị oxi hóa'}], ans:'A', exp:'Ở anode xảy ra quá trình oxi hóa ion Cl<sup>−</sup> thành Cl<sub>2</sub>.' },
+    { id:'c3_46', tab:'t3', num:'Câu 46', q:'Khi điện phân một dung dịch chứa Na<sub>2</sub>SO<sub>4</sub>, Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> và H<sub>2</sub>SO<sub>4</sub>, quá trình đầu tiên xảy ra ở cathode là', opts:[{k:'A',t:'2H<sub>2</sub>O + 2e → H<sub>2</sub> + 2OH<sup>−</sup>'},{k:'B',t:'2H<sup>+</sup> + 2e → H<sub>2</sub>'},{k:'C',t:'Al<sup>3+</sup> + 3e → Al'},{k:'D',t:'Na<sup>+</sup> + 1e → Na'}], ans:'B', exp:'Na<sup>+</sup> và Al<sup>3+</sup> không bị khử trong dung dịch; H<sup>+</sup> của acid bị khử đầu tiên ở cathode.' },
+    { id:'c3_47', tab:'t3', num:'Câu 47', q:'Một dung dịch X chứa đồng thời NaNO<sub>3</sub>, Cu(NO<sub>3</sub>)<sub>2</sub>, Fe(NO<sub>3</sub>)<sub>3</sub>, Zn(NO<sub>3</sub>)<sub>2</sub>, AgNO<sub>3</sub>. Thứ tự các kim loại thoát ra ở cathode khi điện phân dung dịch trên là', opts:[{k:'A',t:'Ag, Cu, Fe, Zn'},{k:'B',t:'Ag, Fe, Cu, Zn, Na'},{k:'C',t:'Ag, Fe, Cu, Zn'},{k:'D',t:'Ag, Cu, Fe, Zn, Na'}], ans:'A', exp:'Thứ tự kim loại thoát ra là Ag, Cu, Fe, Zn; ion Na<sup>+</sup> không bị khử trong dung dịch.' },
+    { id:'c3_48', tab:'t3', num:'Câu 48', q:'Khi điện phân dung dịch nào sau đây tại cathode xảy ra quá trình khử nước?', opts:[{k:'A',t:'ZnCl<sub>2</sub>'},{k:'B',t:'CuCl<sub>2</sub>'},{k:'C',t:'AgNO<sub>3</sub>'},{k:'D',t:'MgCl<sub>2</sub>'}], ans:'D', exp:'Mg<sup>2+</sup> không bị khử trong dung dịch nên nước bị khử sinh H<sub>2</sub>.' },
+    { id:'c3_49', tab:'t3', num:'Câu 49', q:'Điện phân dung dịch hỗn hợp AgNO<sub>3</sub>, Cu(NO<sub>3</sub>)<sub>2</sub>, Fe(NO<sub>3</sub>)<sub>2</sub>. Các kim loại lần lượt xuất hiện tại cathode theo thứ tự là', opts:[{k:'A',t:'Cu – Ag – Fe'},{k:'B',t:'Ag – Cu – Fe'},{k:'C',t:'Fe – Cu – Ag'},{k:'D',t:'Ag – Fe – Cu'}], ans:'B', exp:'Thứ tự tính oxi hóa giảm dần: Ag<sup>+</sup> &gt; Cu<sup>2+</sup> &gt; Fe<sup>2+</sup> ⇒ kim loại xuất hiện lần lượt: Ag, Cu, Fe.' },
+    { id:'c3_50', tab:'t3', num:'Câu 50', q:'Trong pin điện hóa, quá trình oxi hóa', opts:[{k:'A',t:'Chỉ xảy ra ở cực dương'},{k:'B',t:'Chỉ xảy ra ở cực âm'},{k:'C',t:'Xảy ra ở cả hai cực'},{k:'D',t:'Không xảy ra ở cả hai cực'}], ans:'B', exp:'Trong pin điện hóa, cực âm là anode – nơi xảy ra quá trình oxi hóa; cực dương là cathode – nơi xảy ra quá trình khử.' }
+  ];
+
+  // === PHẦN II: ĐÚNG – SAI (ĐỦ 22 CÂU = 88 Ý) ===
+  const TFS = [
+    { id:'tf_1', num:'Câu 1', svg:SVG.tf_q1, cap:'Sơ đồ Pin Galvani Zn–Cu (vôn kế chỉ 1,10 V)', q:'Cho cấu tạo của pin Galvani Zn–Cu như hình vẽ (lá Zn nhúng trong dung dịch ZnSO<sub>4</sub>, lá Cu nhúng trong dung dịch CuSO<sub>4</sub>, hai cốc nối bằng cầu muối, vôn kế chỉ 1,10 V).', items:[
+      { id:'tf_1a', code:'a)', t:'Thanh Zn là cực âm (anode) và thanh Cu là cực dương (cathode).', ans:true, exp:'Zn có tính khử mạnh hơn nên bị oxi hóa ở anode (cực âm), Cu là cathode (cực dương).' },
+      { id:'tf_1b', code:'b)', t:'Phản ứng xảy ra trong pin là: Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s).', ans:true, exp:'Đây là phản ứng tổng cộng trong pin Zn–Cu.' },
+      { id:'tf_1c', code:'c)', t:'Khi Zn(s) hoặc Cu<sup>2+</sup>(aq) hết thì phản ứng trong pin sẽ dừng lại.', ans:true, exp:'Hết một trong hai chất phản ứng thì pin ngừng phát điện.' },
+      { id:'tf_1d', code:'d)', t:'Sức điện động của pin không thay đổi cho đến khi phản ứng trong pin xảy ra hoàn toàn.', ans:false, exp:'Khi pin hoạt động, nồng độ Zn<sup>2+</sup> tăng và Cu<sup>2+</sup> giảm dần nên sức điện động giảm dần theo thời gian.' }
+    ]},
+    { id:'tf_2', num:'Câu 2', svg:SVG.tf_q2, cap:'Sơ đồ Pin điện hóa Zn–H₂ (vôn kế chỉ 0,762 V)', q:'Cho pin điện hóa có cấu tạo như hình vẽ: điện cực Zn nhúng trong dung dịch ZnCl<sub>2</sub> 1 M, điện cực hydrogen (khí H<sub>2</sub> trên nền Pt) nhúng trong dung dịch HCl 1 M, vôn kế chỉ 0,762 V.', items:[
+      { id:'tf_2a', code:'a)', t:'Sức điện động chuẩn của pin là 0,762 V.', ans:true, exp:'E°<sub>pin</sub> = E°(2H<sup>+</sup>/H<sub>2</sub>) − E°(Zn<sup>2+</sup>/Zn) = 0 − (−0,762) = 0,762 V.' },
+      { id:'tf_2b', code:'b)', t:'Tại điện cực âm xảy ra quá trình oxi hóa Zn(s) thành Zn<sup>2+</sup>(aq).', ans:true, exp:'Cực âm (anode) là Zn: Zn → Zn<sup>2+</sup> + 2e.' },
+      { id:'tf_2c', code:'c)', t:'Tại điện cực dương xảy ra quá trình khử ion H<sup>+</sup>(aq) thành khí H<sub>2</sub>(g).', ans:true, exp:'Cực dương (cathode) là điện cực hydrogen: 2H<sup>+</sup> + 2e → H<sub>2</sub>.' },
+      { id:'tf_2d', code:'d)', t:'Phản ứng xảy ra trong pin điện hóa là: H<sub>2</sub>(g) + Zn<sup>2+</sup>(aq) → Zn(s) + 2H<sup>+</sup>(aq).', ans:false, exp:'Phản ứng đúng phải là Zn(s) + 2H<sup>+</sup>(aq) → Zn<sup>2+</sup>(aq) + H<sub>2</sub>(g).' }
+    ]},
+    { id:'tf_3', num:'Câu 3', q:'Thực hiện thí nghiệm điện phân dung dịch CuSO<sub>4</sub> với các điện cực trơ. Mỗi phát biểu sau đây đúng hay sai?', items:[
+      { id:'tf_3a', code:'a)', t:'Ở cathode xảy ra quá trình oxi hóa Cu<sup>2+</sup>.', ans:false, exp:'Ở cathode xảy ra quá trình khử Cu<sup>2+</sup> + 2e → Cu.' },
+      { id:'tf_3b', code:'b)', t:'Nước bị điện phân ở anode, sinh ra khí O<sub>2</sub>.', ans:true, exp:'2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e.' },
+      { id:'tf_3c', code:'c)', t:'Sau quá trình điện phân, pH của dung dịch giảm.', ans:true, exp:'Sinh ra H<sub>2</sub>SO<sub>4</sub> làm tăng nồng độ H<sup>+</sup> nên pH giảm.' },
+      { id:'tf_3d', code:'d)', t:'Trong quá trình điện phân, màu xanh của dung dịch nhạt dần.', ans:true, exp:'Nồng độ ion Cu<sup>2+</sup> (màu xanh) giảm dần.' }
+    ]},
+    { id:'tf_4', num:'Câu 4', svg:SVG.tf_q4, cap:'Sơ đồ Pin Galvani Cu–Ag (vôn kế chỉ 0,459 V)', q:'Xét quá trình hoạt động của một pin điện hóa Cu – Ag. Cho thế điện cực chuẩn của các cặp Cu<sup>2+</sup>/Cu và Ag<sup>+</sup>/Ag lần lượt là +0,340 V và +0,799 V.', items:[
+      { id:'tf_4a', code:'a)', t:'Giá trị sức điện động chuẩn của pin điện hóa trên là 0,459 V.', ans:true, exp:'0,799 − 0,340 = 0,459 V.' },
+      { id:'tf_4b', code:'b)', t:'Ở anode xảy ra quá trình oxi hóa Cu, ở cathode xảy ra quá trình khử Ag<sup>+</sup>.', ans:true, exp:'Cu khử mạnh hơn Ag nên Cu là anode, Ag là cathode.' },
+      { id:'tf_4c', code:'c)', t:'Điện cực Cu tăng khối lượng, điện cực Ag giảm khối lượng.', ans:false, exp:'Cu tan ra nên giảm khối lượng, Ag bám thêm nên tăng khối lượng.' },
+      { id:'tf_4d', code:'d)', t:'Phản ứng hóa học xảy ra trong pin: Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag.', ans:true, exp:'Đây là phản ứng tổng cộng trong pin Cu–Ag.' }
+    ]},
+    { id:'tf_5', num:'Câu 5', svg:SVG.tf_q5, cap:'Sơ đồ Pin Galvani Zn–Cu (vôn kế chỉ 1,102 V)', q:'Pin Galvani Zn – Cu được thiết lập như hình vẽ (vôn kế chỉ 1,102 V). Cho: E°(Ag<sup>+</sup>/Ag) = 0,799 V; E°(Cu<sup>2+</sup>/Cu) = +0,340 V.', items:[
+      { id:'tf_5a', code:'a)', t:'Trong pin Galvani Zn – Cu: điện cực kẽm là anode, còn điện cực đồng là cathode.', ans:true, exp:'Zn là anode (cực âm), Cu là cathode (cực dương).' },
+      { id:'tf_5b', code:'b)', t:'Phản ứng xảy ra trong pin là Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu.', ans:true, exp:'Zn khử ion Cu<sup>2+</sup> thành Cu.' },
+      { id:'tf_5c', code:'c)', t:'Nếu thay điện cực Cu bằng điện cực Ag thì sức điện động chuẩn của pin thu được là 1,561 V.', ans:true, exp:'E°(Zn<sup>2+</sup>/Zn) = 0,340 − 1,102 = −0,762 V ⇒ E°<sub>pin Zn–Ag</sub> = 0,799 − (−0,762) = 1,561 V.' },
+      { id:'tf_5d', code:'d)', t:'Điện cực Zn tăng khối lượng, điện cực Cu giảm khối lượng.', ans:false, exp:'Zn tan dần nên giảm khối lượng, Cu bám thêm nên tăng khối lượng.' }
+    ]},
+    { id:'tf_6', num:'Câu 6', svg:SVG.tf_q6, cap:'Sơ đồ Pin Galvani tổng quát A – B – C – D – E', q:'Xét pin Galvani tạo bởi hai điện cực kim loại như sơ đồ: điện cực A nhúng trong cốc dung dịch B, điện cực E nhúng trong cốc dung dịch D, C là cầu muối nối hai cốc, vôn kế nối A với E.', items:[
+      { id:'tf_6a', code:'a)', t:'A là anode, E là cathode, C là cầu muối.', ans:true, exp:'Theo sơ đồ, A là cực âm (anode), E là cực dương (cathode) và C là cầu muối.' },
+      { id:'tf_6b', code:'b)', t:'Nếu A là Zn thì B phải là ZnSO<sub>4</sub>.', ans:false, exp:'B chỉ cần là dung dịch muối chứa ion Zn<sup>2+</sup> như Zn(NO<sub>3</sub>)<sub>2</sub>, ZnCl<sub>2</sub> hoặc ZnSO<sub>4</sub>.' },
+      { id:'tf_6c', code:'c)', t:'Nếu C chứa KNO<sub>3</sub> thì ion K<sup>+</sup> được chuyển từ C sang D.', ans:true, exp:'Cation K<sup>+</sup> di chuyển sang dung dịch cốc cathode (D) để trung hòa điện tích.' },
+      { id:'tf_6d', code:'d)', t:'Chiều dòng điện ở mạch ngoài từ A sang E.', ans:false, exp:'Electron đi từ A sang E, còn dòng điện quy ước đi từ cực dương (E) sang cực âm (A).' }
+    ]},
+    { id:'tf_7', num:'Câu 7', svg:SVG.tf_q7, cap:'Sơ đồ thí nghiệm mạ kẽm lên chìa khóa sắt', q:'Để mạ kẽm lên chiếc chìa khóa làm bằng sắt để chìa khóa không bị gỉ, học sinh A thực hiện thí nghiệm điện phân như hình vẽ.', items:[
+      { id:'tf_7a', code:'a)', t:'Để mạ 1,3 gam Zn lên chiếc chìa khóa bằng cách điện phân dung dịch muối Zn<sup>2+</sup> với cường độ dòng điện không đổi 1,5 A cần thời gian là 45 phút (hiệu suất 100%, F = 96485 C/mol).', ans:false, exp:'n(Zn) = 1,3/65 = 0,02 mol ⇒ n<sub>e</sub> = 0,04 mol ⇒ t = 0,04 × 96485 / 1,5 ≈ 2573 s ≈ 42,9 phút (không phải 45 phút).' },
+      { id:'tf_7b', code:'b)', t:'Cực cathode gắn với vật cần mạ (chìa khóa).', ans:true, exp:'Vật cần mạ luôn nối với cathode để kim loại bám lên bề mặt.' },
+      { id:'tf_7c', code:'c)', t:'Cực anode là thanh Zn.', ans:true, exp:'Thanh Zn ở anode tan dần bù ion Zn<sup>2+</sup> cho dung dịch.' },
+      { id:'tf_7d', code:'d)', t:'Nguồn điện qua máy biến áp một chiều (DC/DC converter) là một thiết bị chuyển đổi nguồn điện xoay chiều thành nguồn điện một chiều để điện phân.', ans:true, exp:'Điện phân yêu cầu dòng điện một chiều ổn định.' }
+    ]},
+    { id:'tf_8', num:'Câu 8', q:'Điện phân dung dịch NaCl bão hòa (với điện cực trơ, màng ngăn xốp) đến khi nồng độ NaCl giảm đi một nửa thì dừng điện phân.', items:[
+      { id:'tf_8a', code:'a)', t:'Dung dịch sau điện phân làm phenolphthalein chuyển màu hồng.', ans:true, exp:'Dung dịch tạo ra NaOH có môi trường kiềm.' },
+      { id:'tf_8b', code:'b)', t:'Ở cathode chỉ xảy ra quá trình khử ion Na<sup>+</sup>.', ans:false, exp:'Trong dung dịch, nước bị khử ở cathode tạo H<sub>2</sub> và OH<sup>−</sup>; Na<sup>+</sup> không bị khử.' },
+      { id:'tf_8c', code:'c)', t:'Số mol khí Cl<sub>2</sub> thoát ra ở anode bằng số mol H<sub>2</sub> thoát ra ở cathode.', ans:true, exp:'2NaCl + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub> + Cl<sub>2</sub> (tỉ lệ mol 1:1).' },
+      { id:'tf_8d', code:'d)', t:'Thứ tự điện phân ở anode là H<sub>2</sub>O, Cl<sup>−</sup>.', ans:false, exp:'Cl<sup>−</sup> bị oxi hóa trước H<sub>2</sub>O.' }
+    ]},
+    { id:'tf_9', num:'Câu 9', svg:SVG.tf_q9, cap:'Ống chữ U điện phân dung dịch CuSO₄ với 2 điện cực graphite', q:'Tiến hành điện phân dung dịch CuSO<sub>4</sub> theo sơ đồ điện phân (bình chữ U, hai điện cực graphite).', items:[
+      { id:'tf_9a', code:'a)', t:'Thay dung dịch CuSO<sub>4</sub> bằng dung dịch Cu(NO<sub>3</sub>)<sub>2</sub> thì bản chất quá trình điện phân không thay đổi.', ans:true, exp:'Cả SO<sub>4</sub><sup>2−</sup> và NO<sub>3</sub><sup>−</sup> đều không bị điện phân, vẫn là Cu<sup>2+</sup> bị khử ở cathode và H<sub>2</sub>O bị oxi hóa ở anode.' },
+      { id:'tf_9b', code:'b)', t:'Điện phân một thời gian Cu bám trên cathode đồng thời anode tan ra.', ans:false, exp:'Điện cực graphite là điện cực trơ nên anode không tan.' },
+      { id:'tf_9c', code:'c)', t:'Trong quá trình điện phân pH của dung dịch giảm.', ans:true, exp:'Dung dịch tạo thêm H<sub>2</sub>SO<sub>4</sub> nên pH giảm.' },
+      { id:'tf_9d', code:'d)', t:'Khi CuSO<sub>4</sub> bị điện phân hết, nếu tiếp tục điện phân sẽ có khí H<sub>2</sub> thoát ra bên cathode.', ans:true, exp:'Hết Cu<sup>2+</sup> thì nước bị khử ở cathode sinh khí H<sub>2</sub>.' }
+    ]},
+    { id:'tf_10', num:'Câu 10', svg:SVG.tf_q10, cap:'Bình điện phân dung dịch NaCl bão hòa có màng ngăn xốp', q:'Dung dịch NaOH được điều chế bằng cách điện phân dung dịch NaCl bão hòa, với điện cực trơ, có màng ngăn.', items:[
+      { id:'tf_10a', code:'a)', t:'Ở cathode, ion Na<sup>+</sup> bị khử thành kim loại Na, sau đó Na tác dụng với nước thành NaOH.', ans:false, exp:'Nước bị khử trực tiếp ở cathode sinh H<sub>2</sub> và OH<sup>−</sup>; Na<sup>+</sup> không bị khử trong dung dịch.' },
+      { id:'tf_10b', code:'b)', t:'Anode là cực âm và ở anode xảy ra quá trình oxi hóa Cl<sup>−</sup> thành Cl<sub>2</sub>.', ans:false, exp:'Trong bình điện phân, anode là cực dương (không phải cực âm).' },
+      { id:'tf_10c', code:'c)', t:'Màng ngăn có tác dụng không cho khí Cl<sub>2</sub> mới sinh ra tiếp xúc và phản ứng với NaOH.', ans:true, exp:'Ngăn Cl<sub>2</sub> phản ứng với NaOH tạo nước Javen.' },
+      { id:'tf_10d', code:'d)', t:'Nếu không có màng ngăn thì quá trình điện phân sẽ không có khí thoát ra.', ans:false, exp:'Khí H<sub>2</sub> vẫn thoát ra ở cathode; chỉ Cl<sub>2</sub> phản ứng với NaOH.' }
+    ]},
+    { id:'tf_11', num:'Câu 11', svg:SVG.tf_q11, cap:'Sơ đồ thí nghiệm mạ bạc lên chiếc thìa bằng đồng', q:'Hình vẽ mô tả thí nghiệm mạ bạc lên một chiếc thìa bằng đồng.', items:[
+      { id:'tf_11a', code:'a)', t:'Thanh bạc được nối vào cực anode của nguồn điện.', ans:true, exp:'Kim loại mạ (Ag) làm anode tan.' },
+      { id:'tf_11b', code:'b)', t:'Dung dịch điện phân có thể là dung dịch AgNO<sub>3</sub>.', ans:true, exp:'Dung dịch chứa ion Ag<sup>+</sup>.' },
+      { id:'tf_11c', code:'c)', t:'Cực cathode gắn với vật cần mạ (chiếc thìa).', ans:true, exp:'Ag<sup>+</sup> nhận electron tại cathode và phủ lên bề mặt thìa.' },
+      { id:'tf_11d', code:'d)', t:'Nồng độ ion Ag<sup>+</sup> trong dung dịch sẽ giảm dần theo thời gian.', ans:false, exp:'Lượng Ag tan ở anode bù lại lượng Ag bám ở cathode nên nồng độ Ag<sup>+</sup> hầu như không đổi.' }
+    ]},
+    { id:'tf_12', num:'Câu 12', svg:SVG.tf_q12, cap:'So sánh sơ đồ (1) điện phân dd CuSO₄ điện cực trơ và sơ đồ (2) tinh luyện đồng', q:'Cho sơ đồ (1) biểu diễn sự điện phân dung dịch CuSO<sub>4</sub>(aq) với điện cực trơ (graphite), sơ đồ (2) biểu diễn quá trình tinh luyện đồng bằng phương pháp điện phân.', items:[
+      { id:'tf_12a', code:'a)', t:'Trong sơ đồ (1), điện cực âm được gọi là cathode và điện cực dương gọi là anode.', ans:true, exp:'Đúng quy ước điện cực trong bình điện phân.' },
+      { id:'tf_12b', code:'b)', t:'Khi điện phân xảy ra ở sơ đồ (1), thì ban đầu ở cực âm xảy ra quá trình khử ion Cu<sup>2+</sup> và ở cực dương xảy ra quá trình oxi hóa H<sub>2</sub>O.', ans:true, exp:'Cathode: Cu<sup>2+</sup> + 2e → Cu; Anode: 2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e.' },
+      { id:'tf_12c', code:'c)', t:'Khi điện phân xảy ra ở sơ đồ (2), nồng độ ion Cu<sup>2+</sup> trong dung dịch sẽ giảm dần theo thời gian.', ans:false, exp:'Cu tan từ anode bù cho Cu bám ở cathode nên nồng độ Cu<sup>2+</sup> gần như không đổi.' },
+      { id:'tf_12d', code:'d)', t:'Muốn tinh luyện Cu như sơ đồ (2) thì khối Cu không tinh khiết phải được nối vào anode (cực dương), còn thanh Cu tinh khiết được nối vào cathode (cực âm), khi đó khối lượng Cu tan ra từ anode bằng khối lượng Cu bám vào cathode.', ans:true, exp:'Đúng nguyên tắc tinh luyện đồng bằng điện phân.' }
+    ]},
+    { id:'tf_13', num:'Câu 13', q:'Mỗi phát biểu sau về tơ sợi là đúng hay sai?', items:[
+      { id:'tf_13a', code:'a)', t:'Tơ nitron hay tơ olon thuộc loại tơ vinylic được tổng hợp từ vinyl cyanide.', ans:true, exp:'Vinyl cyanide là acrylonitrile (CH<sub>2</sub>=CH–CN).' },
+      { id:'tf_13b', code:'b)', t:'Tơ capron thuộc loại tơ polyamide.', ans:true, exp:'Mắt xích có liên kết amide –CO–NH–.' },
+      { id:'tf_13c', code:'c)', t:'Tơ nylon-6,6 được điều chế từ phản ứng đồng trùng ngưng.', ans:true, exp:'Đồng trùng ngưng hexamethylenediamine và adipic acid.' },
+      { id:'tf_13d', code:'d)', t:'Vải làm từ tơ nylon-6,6 bền trong môi trường base hoặc môi trường acid.', ans:false, exp:'Liên kết amide dễ bị thủy phân trong môi trường acid mạnh và kiềm mạnh.' }
+    ]},
+    { id:'tf_14', num:'Câu 14', q:'Mỗi phát biểu sau là đúng hay sai?', items:[
+      { id:'tf_14a', code:'a)', t:'Vải làm từ nylon-6 sẽ nhanh hỏng khi ngâm lâu trong nước xà phòng có tính kiềm.', ans:true, exp:'Liên kết amide trong nylon-6 bị thủy phân trong môi trường kiềm.' },
+      { id:'tf_14b', code:'b)', t:'Sự kết tủa của protein bằng nhiệt được gọi là sự đông tụ.', ans:true, exp:'Protein bị biến tính và đông tụ khi đun nóng (như luộc trứng).' },
+      { id:'tf_14c', code:'c)', t:'Sợi bông và tơ tằm có thể phân biệt bằng cách đốt chúng.', ans:true, exp:'Tơ tằm (protein) cháy có mùi khét như tóc cháy; sợi bông (cellulose) cháy như giấy.' },
+      { id:'tf_14d', code:'d)', t:'Tơ capron và tơ nitron thuộc loại tơ tổng hợp.', ans:true, exp:'Cả hai đều được tổng hợp hóa học từ monomer đơn giản.' }
+    ]},
+    { id:'tf_15', num:'Câu 15', q:'Mỗi phát biểu sau là đúng hay sai?', items:[
+      { id:'tf_15a', code:'a)', t:'Poly(methyl methacrylate) được dùng để chế tạo thủy tinh hữu cơ.', ans:true, exp:'PMMA trong suốt, nhẹ, khó vỡ (plexiglas).' },
+      { id:'tf_15b', code:'b)', t:'Thành phần chính của cồn 70° thường dùng trong y tế để sát trùng là methanol.', ans:false, exp:'Cồn y tế sát trùng là ethanol 70°; methanol rất độc.' },
+      { id:'tf_15c', code:'c)', t:'Tơ tằm, bông, len là polymer thiên nhiên.', ans:true, exp:'Tơ tằm, len (protein) và bông (cellulose) có sẵn trong tự nhiên.' },
+      { id:'tf_15d', code:'d)', t:'Tơ visco, tơ cellulose acetate là tơ tổng hợp.', ans:false, exp:'Đây là tơ nhân tạo (bán tổng hợp) chế biến từ cellulose thiên nhiên.' }
+    ]},
+    { id:'tf_16', num:'Câu 16', q:'Mỗi phát biểu sau đây là đúng hay sai?', items:[
+      { id:'tf_16a', code:'a)', t:'Tất cả các peptide đều có thể tạo phức chất màu tím với Cu(OH)<sub>2</sub>/NaOH.', ans:false, exp:'Phản ứng màu biuret chỉ xảy ra với peptide có từ 2 liên kết peptide trở lên (từ tripeptide trở lên); dipeptide chỉ có 1 liên kết peptide nên không tạo phức màu tím.' },
+      { id:'tf_16b', code:'b)', t:'Dung dịch của dipeptide Ala–Gly không làm đổi màu quỳ tím.', ans:true, exp:'Ala và Gly đều có 1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH, nên dipeptide Ala–Gly còn 1 nhóm –NH<sub>2</sub> ở đầu N và 1 nhóm –COOH ở đầu C, dung dịch có môi trường trung tính, không làm đổi màu quỳ tím.' },
+      { id:'tf_16c', code:'c)', t:'Từ 3 α–amino acid khác nhau có thể tạo được 3 tripeptide.', ans:false, exp:'Từ 3 α–amino acid khác nhau tạo được 3! = 6 tripeptide chứa đủ cả 3 gốc khác nhau (hoặc 3<sup>3</sup> = 27 tripeptide nếu cho phép lặp lại gốc amino acid), không phải 3.' },
+      { id:'tf_16d', code:'d)', t:'Khi thủy phân hoàn toàn polypeptide thu được hỗn hợp các α–amino acid.', ans:true, exp:'Polypeptide được cấu tạo từ các đơn vị α–amino acid nối với nhau bằng liên kết peptide; thủy phân hoàn toàn cắt đứt hết các liên kết peptide tạo hỗn hợp các α–amino acid.' }
+    ]},
+    { id:'tf_17', num:'Câu 17', q:'Mỗi phát biểu về các protein sau đây là đúng hay sai?', items:[
+      { id:'tf_17a', code:'a)', t:'Tất cả các protein đều không tan trong nước.', ans:false, exp:'Protein dạng hình cầu (như albumin trong lòng trắng trứng, hemoglobin trong máu) tan được trong nước tạo dung dịch keo; chỉ protein dạng hình sợi (như keratin ở tóc/móng, fibroin ở tơ tằm) không tan trong nước.' },
+      { id:'tf_17b', code:'b)', t:'Có thể sử dụng phản ứng màu biuret để nhận biết sự có mặt của protein.', ans:true, exp:'Protein có nhiều liên kết peptide nên tác dụng với Cu(OH)<sub>2</sub> trong môi trường kiềm tạo phức chất màu tím đặc trưng (phản ứng màu biuret).' },
+      { id:'tf_17c', code:'c)', t:'Protein có thể tạo hợp chất màu vàng khi tác dụng với nitric acid.', ans:true, exp:'Protein tác dụng với dung dịch HNO<sub>3</sub> đặc tạo sản phẩm rắn màu vàng (do phản ứng với các vòng thơm trong một số gốc amino acid).' },
+      { id:'tf_17d', code:'d)', t:'Khi thủy phân hoàn toàn protein đơn giản thu được hỗn hợp các α–amino acid.', ans:true, exp:'Protein đơn giản chỉ cấu tạo từ các đơn vị α–amino acid, nên khi thủy phân hoàn toàn thu được hỗn hợp các α–amino acid.' }
+    ]},
+    { id:'tf_18', num:'Câu 18', q:'Mỗi phát biểu sau đúng hay sai?', items:[
+      { id:'tf_18a', code:'a)', t:'Tất cả các amino acid đều là chất rắn điều kiện thường.', ans:true, exp:'Do tồn tại chủ yếu ở dạng ion lưỡng cực (cấu trúc tinh thể ion), ở điều kiện thường các amino acid đều là chất rắn kết tinh, có nhiệt độ nóng chảy cao.' },
+      { id:'tf_18b', code:'b)', t:'Tất cả các amino acid đều không làm đổi màu quỳ tím.', ans:false, exp:'Chỉ các amino acid có số nhóm –NH<sub>2</sub> bằng số nhóm –COOH (như Gly, Ala, Val) mới không làm đổi màu quỳ tím. Lysine làm quỳ tím hóa xanh; glutamic acid làm quỳ tím hóa hồng/đỏ.' },
+      { id:'tf_18c', code:'c)', t:'Glycine phản ứng được với dung dịch NaOH, dung dịch H<sub>2</sub>SO<sub>4</sub>.', ans:true, exp:'Glycine (H<sub>2</sub>N–CH<sub>2</sub>–COOH) có tính lưỡng tính: nhóm –COOH phản ứng với base (NaOH) và nhóm –NH<sub>2</sub> phản ứng với acid (H<sub>2</sub>SO<sub>4</sub>).' },
+      { id:'tf_18d', code:'d)', t:'Có thể dùng quỳ tím để phân biệt các dung dịch alanine, lysine, glutamic acid.', ans:true, exp:'Quỳ tím không đổi màu với alanine, chuyển màu xanh với lysine (2 nhóm –NH<sub>2</sub>, 1 nhóm –COOH) và chuyển màu hồng/đỏ với glutamic acid (1 nhóm –NH<sub>2</sub>, 2 nhóm –COOH).' }
+    ]},
+    { id:'tf_19', num:'Câu 19', q:'Mỗi phát biểu sau là đúng hay sai?', items:[
+      { id:'tf_19a', code:'a)', t:'Thực hiện phản ứng trùng ngưng đều thu được peptide.', ans:false, exp:'Phản ứng trùng ngưng tạo ra nhiều loại polymer khác nhau như polyamide (nylon-6,6), polyester (tơ lapsan), nhựa phenol–formaldehyde... Chỉ trùng ngưng các α–amino acid mới tạo peptide.' },
+      { id:'tf_19b', code:'b)', t:'Peptide mạch hở phân tử chứa hai liên kết peptide –CO–NH– được gọi là dipeptide.', ans:false, exp:'Peptide mạch hở có 2 liên kết peptide gồm 3 gốc α–amino acid nên gọi là tripeptide. Dipeptide chỉ có 1 liên kết peptide.' },
+      { id:'tf_19c', code:'c)', t:'Cho Cu(OH)<sub>2</sub> vào dung dịch lòng trắng trứng thấy xuất hiện màu vàng.', ans:false, exp:'Lòng trắng trứng (chứa protein albumin) tác dụng với Cu(OH)<sub>2</sub> trong môi trường kiềm tạo phức màu tím đặc trưng (phản ứng biuret); màu vàng xuất hiện khi cho tác dụng với HNO<sub>3</sub> đặc.' },
+      { id:'tf_19d', code:'d)', t:'Để làm giảm bớt mùi tanh của cá mè, ta dùng giấm ăn để rửa sau khi mổ cá.', ans:true, exp:'Mùi tanh của cá chủ yếu do các amine (như trimethylamine) có tính base; giấm ăn (chứa CH<sub>3</sub>COOH) phản ứng với amine tạo muối tan trong nước, dễ rửa trôi nên khử được mùi tanh.' }
+    ]},
+    { id:'tf_20', num:'Câu 20', q:'Mỗi phát biểu sau là đúng hay sai?', items:[
+      { id:'tf_20a', code:'a)', t:'Methylamine, dimethylamine, ethylamine là những chất khí mùi khai, khó chịu, độc.', ans:true, exp:'Ở điều kiện thường, methylamine, dimethylamine, trimethylamine và ethylamine là những chất khí có mùi khai tương tự ammonia, khó chịu và độc.' },
+      { id:'tf_20b', code:'b)', t:'Không thể dùng quỳ tím để phân biệt các chất aniline, glycine và alanine.', ans:true, exp:'Cả ba chất đều không làm đổi màu quỳ tím (aniline có tính base rất yếu; glycine và alanine trung tính do số nhóm –NH<sub>2</sub> bằng số nhóm –COOH).' },
+      { id:'tf_20c', code:'c)', t:'Các loại tơ tổng hợp được điều chế bằng phản ứng trùng ngưng.', ans:false, exp:'Không phải tất cả tơ tổng hợp đều điều chế bằng trùng ngưng; ví dụ tơ nitron (olon / polyacrylonitrile) được điều chế bằng phản ứng trùng hợp CH<sub>2</sub>=CH–CN.' },
+      { id:'tf_20d', code:'d)', t:'Dung dịch lysine làm quỳ tím chuyển sang màu hồng.', ans:false, exp:'Lysine có 2 nhóm –NH<sub>2</sub> và 1 nhóm –COOH nên dung dịch có tính base (pH &gt; 7), làm quỳ tím chuyển sang màu xanh (không phải màu hồng).' }
+    ]},
+    { id:'tf_21', num:'Câu 21', q:'Hãy chọn đúng hoặc sai cho mỗi ý a, b, c, d ở câu sau.', items:[
+      { id:'tf_21a', code:'a)', t:'Polypropylene là một polymer có cấu trúc mạch phân nhánh.', ans:false, exp:'Polypropylene (PP) có cấu trúc mạch không phân nhánh (mạch thẳng; các nhóm –CH<sub>3</sub> chỉ là nhóm thế ngắn, không tạo mạch phân nhánh như amylopectin hay glycogen).' },
+      { id:'tf_21b', code:'b)', t:'Cao su sau khi lưu hóa có các tính chất lí, hóa nổi trội hơn cao su ban đầu.', ans:true, exp:'Lưu hóa tạo các cầu nối disulfide –S–S– hình thành mạng lưới không gian giúp cao su đàn hồi tốt hơn, chịu nhiệt, lâu mòn và khó tan trong dung môi hơn.' },
+      { id:'tf_21c', code:'c)', t:'Tơ nylon–6,6 kém bền trong môi trường kiềm mạnh.', ans:true, exp:'Tơ nylon–6,6 là polyamide có các liên kết amide –CO–NH– dễ bị thủy phân trong môi trường kiềm mạnh và acid mạnh.' },
+      { id:'tf_21d', code:'d)', t:'Nhựa polymer thường được làm vật liệu nền trong composite.', ans:true, exp:'Vật liệu composite gồm vật liệu cốt và vật liệu nền; vật liệu nền thường là nhựa polymer (nhựa nhiệt dẻo hoặc nhựa nhiệt rắn) giúp liên kết và bảo vệ vật liệu cốt.' }
+    ]},
+    { id:'tf_22', num:'Câu 22', q:'Hãy chọn đúng hoặc sai cho mỗi ý a, b, c, d ở câu sau.', items:[
+      { id:'tf_22a', code:'a)', t:'Các polymer nhiệt rắn bị nóng chảy khi đun nóng.', ans:false, exp:'Polymer nhiệt rắn có cấu trúc mạng lưới không gian nên không nóng chảy khi đun nóng mà bị phân hủy ở nhiệt độ cao (chỉ polymer nhiệt dẻo mới nóng chảy).' },
+      { id:'tf_22b', code:'b)', t:'Mạch polymer trong tơ thường có cấu tạo không phân nhánh.', ans:true, exp:'Các polymer dùng làm tơ có mạch không phân nhánh, sắp xếp song song nhau giúp sợi tơ mảnh, dài và bền chắc.' },
+      { id:'tf_22c', code:'c)', t:'Cao su buna–S thu được khi cho cao su buna tác dụng với sulfur.', ans:false, exp:'Cao su buna–S là sản phẩm đồng trùng hợp giữa buta-1,3-diene và styrene (chữ S viết tắt của styrene, không phải sulfur).' },
+      { id:'tf_22d', code:'d)', t:'Vật liệu cốt đảm bảo cho composite có được các đặc tính cơ học cần thiết.', ans:true, exp:'Trong vật liệu composite, vật liệu cốt (dạng sợi hoặc dạng hạt) đóng vai trò chịu lực, đảm bảo độ bền, độ cứng và các đặc tính cơ học cần thiết.' }
+    ]}
+  ];
+
+  // Tổng số ý chấm điểm: 120 + 88 = 208
+  const TOTAL_ITEMS = MCQS.length + TFS.reduce((s, q) => s + q.items.length, 0);
+
+  // =========================================================================
+  // 4. TRẠNG THÁI ỨNG DỤNG & ĐỒNG HỒ BẤM GIỜ
+  // =========================================================================
+  let curTab = 'all'; // 'all' | 't1' | 't2' | 't3' | 't4'
+  let filterWrong = false;
+  let retryIds = new Set();
+  let answers = {};
+  let showExp = {};
+  let noteOpen = {};
+  let toastTimer = null;
+
+  // Timer state
+  let timerMode = 'up';
+  let timerRunning = false;
+  let timerInterval = null;
+  let elapsedSec = 0;
+  let countdownTarget = 45 * 60;
+  let remainingSec = 45 * 60;
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function updateTimerUI() {
+    const disp = document.getElementById('timer-display');
+    const wrap = document.getElementById('timer-wrap');
+    const toggleBtn = document.getElementById('btn-timer-toggle');
+    const val = timerMode === 'up' ? elapsedSec : remainingSec;
+    disp.textContent = fmtTime(val);
+    toggleBtn.textContent = timerRunning ? '⏸ Tạm dừng' : (elapsedSec > 0 ? '▶ Tiếp tục' : '▶ Bắt đầu');
+
+    if (timerMode === 'down' && remainingSec < 300 && remainingSec > 0) {
+      wrap.classList.add('warn');
+    } else {
+      wrap.classList.remove('warn');
+    }
+  }
+
+  function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    timerRunning = false;
+    updateTimerUI();
+  }
+
+  function startTimer() {
+    if (timerMode === 'down' && remainingSec <= 0) return;
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    timerRunning = true;
+    timerInterval = setInterval(function () {
+      elapsedSec++;
+      if (timerMode === 'down') {
+        remainingSec--;
+        if (remainingSec <= 0) {
+          remainingSec = 0;
+          stopTimer();
+          document.getElementById('modal-timeout').classList.add('open');
+          updateStatsAndSummary();
+          return;
+        }
+      }
+      updateTimerUI();
+    }, 1000);
+    updateTimerUI();
+  }
+
+  function resetTimer() {
+    stopTimer();
+    elapsedSec = 0;
+    remainingSec = countdownTarget;
+    updateTimerUI();
+  }
+
+  function autoStartTimerIfNeeded() {
+    if (!timerRunning && Object.keys(answers).length < TOTAL_ITEMS) {
+      if (timerMode === 'up' || remainingSec > 0) startTimer();
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function showToast(msg, ico) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-txt').textContent = msg;
+    document.getElementById('toast-ico').textContent = ico || '✅';
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // =========================================================================
+  // 5. RENDER GIAO DIỆN
+  // =========================================================================
+  function render() {
+    document.querySelectorAll('#tabs-bar .tab-btn').forEach(b => {
+      const t = b.getAttribute('data-tab');
+      b.classList.remove('active-all', 'active-t1', 'active-t2', 'active-t3', 'active-t4');
+      if (!filterWrong && t === curTab) b.classList.add('active-' + t);
+    });
+
+    const retrySlot = document.getElementById('retry-banner-slot');
+    if (filterWrong) {
+      retrySlot.innerHTML = `
+        <div class="retry-banner">
+          <div>
+            <h3>🔄 Đang luyện lại các câu làm sai</h3>
+            <p>Chỉ các câu/ý làm sai được mở khóa để em làm lại. Các ý đã làm đúng vẫn được giữ nguyên điểm số!</p>
+          </div>
+          <button type="button" class="btn btn-dark" id="btn-exit-retry">← Quay lại toàn bộ phiếu</button>
+        </div>
+      `;
+      document.getElementById('btn-exit-retry').addEventListener('click', exitWrongFilter);
+    } else {
+      retrySlot.innerHTML = '';
+    }
+
+    const noteSlot = document.getElementById('note-slot');
+    if (!filterWrong && NOTES[curTab]) {
+      const n = NOTES[curTab];
+      const isOpen = Boolean(noteOpen[curTab]);
+      noteSlot.innerHTML = `
+        <div class="note-box">
+          <button type="button" class="note-toggle" id="btn-note-toggle">
+            <span>${n.title}</span>
+            <span>${isOpen ? '▲ Thu gọn' : '▼ Mở xem'}</span>
+          </button>
+          <div class="note-body ${isOpen ? 'open' : ''}">${n.html}</div>
+        </div>
+      `;
+      document.getElementById('btn-note-toggle').addEventListener('click', function () {
+        noteOpen[curTab] = !noteOpen[curTab];
+        render();
+      });
+    } else {
+      noteSlot.innerHTML = '';
+    }
+
+    const root = document.getElementById('quiz-root');
+    root.innerHTML = '';
+    let visibleCount = 0;
+
+    function renderMCQSection(tabKey, titleText) {
+      const list = MCQS.filter(q => q.tab === tabKey && (!filterWrong || retryIds.has(q.id)));
+      if (list.length === 0) return;
+      visibleCount += list.length;
+
+      const sb = document.createElement('div');
+      sb.className = 'sec-banner ' + tabKey;
+      sb.innerHTML = `<span>${titleText}</span><span>${list.length} câu</span>`;
+      root.appendChild(sb);
+
+      list.forEach(q => {
+        const resp = answers[q.id];
+        const locked = Boolean(resp);
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const optsHtml = q.opts.map(o => {
+          let cls = 'opt-btn';
+          let mark = '';
+          if (resp) {
+            if (o.k === q.ans) {
+              cls += ' is-ok';
+              mark = '<span class="opt-mark" style="color:#059669;">✓ Đúng</span>';
+            } else if (o.k === resp.choice && !resp.ok) {
+              cls += ' is-err';
+              mark = '<span class="opt-mark" style="color:#DC2626;">✗ Sai</span>';
+            } else {
+              cls += ' is-dim';
+            }
+          }
+          return `
+            <button type="button" class="${cls}" data-act="mcq" data-id="${q.id}" data-key="${o.k}" ${locked ? 'disabled' : ''}>
+              <span class="opt-key">${o.k}</span>
+              <span>${o.t}</span>
+              ${mark}
+            </button>
+          `;
+        }).join('');
+
+        let fbHtml = '';
+        if (resp) {
+          if (resp.ok) {
+            const expOpen = Boolean(showExp[q.id]);
+            fbHtml = `
+              <div class="ok-bar">
+                <span>✓ Chính xác! Đáp án đúng là ${q.ans}.</span>
+                <button type="button" class="btn-exp-toggle" data-act="toggle-exp" data-id="${q.id}">${expOpen ? 'Ẩn giải thích' : '💡 Xem giải thích'}</button>
+              </div>
+              ${expOpen ? `<div class="exp-box"><div class="exp-title">💡 Giải thích chi tiết</div><div>${q.exp}</div></div>` : ''}
+            `;
+          } else {
+            fbHtml = `
+              <div class="exp-box">
+                <div class="exp-title">💡 Giải thích chi tiết (Em chọn ${resp.choice} • Đáp án đúng: ${q.ans})</div>
+                <div>${q.exp}</div>
+              </div>
+            `;
+          }
+        }
+
+        card.innerHTML = `
+          <div class="q-head">
+            <span class="q-badge ${tabKey}">${q.num}</span>
+            <div class="q-text">${q.q}</div>
+          </div>
+          ${q.svg ? `<div class="svg-box">${q.svg}${q.cap ? `<div class="svg-cap">${q.cap}</div>` : ''}</div>` : ''}
+          <div class="mcq-grid">${optsHtml}</div>
+          ${fbHtml}
+        `;
+        root.appendChild(card);
+      });
+    }
+
+    function renderTFSection() {
+      const list = TFS.filter(q => !filterWrong || q.items.some(it => retryIds.has(it.id)));
+      if (list.length === 0) return;
+
+      const sb = document.createElement('div');
+      sb.className = 'sec-banner t4';
+      sb.innerHTML = `<span>✅ PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI</span><span>22 câu (88 ý chấm điểm)</span>`;
+      root.appendChild(sb);
+
+      list.forEach(q => {
+        const subItems = filterWrong ? q.items.filter(it => retryIds.has(it.id)) : q.items;
+        if (subItems.length === 0) return;
+        visibleCount += subItems.length;
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const rowsHtml = subItems.map(it => {
+          const resp = answers[it.id];
+          const locked = Boolean(resp);
+          let rowCls = 'tf-item';
+          let tCls = 'opt-btn tf-choice';
+          let fCls = 'opt-btn tf-choice';
+
+          if (resp) {
+            rowCls += resp.ok ? ' row-ok' : ' row-err';
+            if (resp.choice === true) tCls += resp.ok ? ' is-ok' : ' is-err';
+            else fCls += resp.ok ? ' is-ok' : ' is-err';
+            if (!resp.ok) {
+              if (it.ans === true) tCls += ' is-ok';
+              else fCls += ' is-ok';
+            }
+          }
+
+          let fbHtml = '';
+          if (resp) {
+            if (resp.ok) {
+              const expOpen = Boolean(showExp[it.id]);
+              fbHtml = `
+                <div class="ok-bar">
+                  <span>✓ Chính xác (${it.ans ? 'Đúng' : 'Sai'})!</span>
+                  <button type="button" class="btn-exp-toggle" data-act="toggle-exp" data-id="${it.id}">${expOpen ? 'Ẩn giải thích' : '💡 Xem giải thích'}</button>
+                </div>
+                ${expOpen ? `<div class="exp-box"><div class="exp-title">💡 Giải thích chi tiết</div><div>${it.exp}</div></div>` : ''}
+              `;
+            } else {
+              fbHtml = `
+                <div class="exp-box">
+                  <div class="exp-title">💡 Giải thích chi tiết (Đáp án đúng: ${it.ans ? 'Đúng' : 'Sai'})</div>
+                  <div>${it.exp}</div>
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <div class="${rowCls}">
+              <div class="tf-stmt"><span class="tf-code">${it.code}</span><span>${it.t}</span></div>
+              <div class="tf-btn-grid">
+                <button type="button" class="${tCls}" data-act="tf" data-id="${it.id}" data-val="true" ${locked ? 'disabled' : ''}>Đúng</button>
+                <button type="button" class="${fCls}" data-act="tf" data-id="${it.id}" data-val="false" ${locked ? 'disabled' : ''}>Sai</button>
+              </div>
+              ${fbHtml}
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="q-head">
+            <span class="q-badge t4">${q.num}</span>
+            <div class="q-text">${q.q}</div>
+          </div>
+          ${q.svg ? `<div class="svg-box">${q.svg}${q.cap ? `<div class="svg-cap">${q.cap}</div>` : ''}</div>` : ''}
+          <div class="tf-list">${rowsHtml}</div>
+        `;
+        root.appendChild(card);
+      });
+    }
+
+    if (filterWrong || curTab === 'all' || curTab === 't1') renderMCQSection('t1', '🧬 CHỦ ĐỀ 1 · AMINE – AMINO ACID – PEPTIDE VÀ PROTEIN');
+    if (filterWrong || curTab === 'all' || curTab === 't2') renderMCQSection('t2', '🧴 CHỦ ĐỀ 2 · POLYMER VÀ VẬT LIỆU POLYMER');
+    if (filterWrong || curTab === 'all' || curTab === 't3') renderMCQSection('t3', '🔋 CHỦ ĐỀ 3 · THẾ ĐIỆN CỰC, PIN ĐIỆN HÓA VÀ ĐIỆN PHÂN');
+    if (filterWrong || curTab === 'all' || curTab === 't4') renderTFSection();
+
+    if (filterWrong && visibleCount === 0) {
+      root.innerHTML = `
+        <div class="empty-box">
+          <div style="font-size:40px;margin-bottom:8px;">🎉</div>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">Tuyệt vời! Không còn câu làm sai nào!</h3>
+          <p style="font-size:14px;color:#64748B;margin-bottom:14px;">Hãy quay lại toàn bộ phiếu để tiếp tục ôn tập nhé.</p>
+          <button type="button" class="btn btn-dark" id="btn-empty-back">← Quay lại toàn bộ phiếu</button>
+        </div>
+      `;
+      document.getElementById('btn-empty-back').addEventListener('click', exitWrongFilter);
+    }
+
+    updateStatsAndSummary();
+  }
+
+  // =========================================================================
+  // 6. CẬP NHẬT THỐNG KÊ, ĐIỂM SỐ & BẢNG TỔNG KẾT
+  // =========================================================================
+  function updateStatsAndSummary() {
+    let done = 0, ok = 0, err = 0;
+    const keys = Object.keys(answers);
+    keys.forEach(k => {
+      done++;
+      if (answers[k].ok) ok++; else err++;
+    });
+
+    if (done === TOTAL_ITEMS && timerRunning) {
+      stopTimer();
+      showToast('Chúc mừng em đã hoàn thành 100% phiếu ôn tập (208 ý)!', '🎉');
+    }
+
+    const score = (ok / TOTAL_ITEMS) * 10;
+    const scoreStr = score.toFixed(2).replace('.', ',');
+
+    document.getElementById('st-done').textContent = done;
+    document.getElementById('st-ok').textContent = ok;
+    document.getElementById('st-err').textContent = err;
+    document.getElementById('st-score').textContent = scoreStr;
+
+    const wrongBtn = document.getElementById('btn-wrong-filter');
+    const wrongTag = document.getElementById('wrong-tag');
+    if (err > 0) {
+      wrongBtn.classList.add('has-err');
+      wrongTag.style.display = 'inline-block';
+    } else {
+      wrongBtn.classList.remove('has-err');
+      wrongTag.style.display = 'none';
+    }
+
+    const stuName = document.getElementById('stu-name').value.trim() || 'Chưa nhập tên';
+    const stuCls = document.getElementById('stu-cls').value.trim() || 'Chưa nhập lớp';
+
+    let rank = 'Chưa bắt đầu làm bài';
+    let desc = 'Hãy chọn đáp án cho các câu hỏi ở trên để kiểm tra kiến thức Hóa học 12 nhé!';
+    if (done > 0 && done < TOTAL_ITEMS) {
+      rank = `Đang ôn tập (${done}/${TOTAL_ITEMS} ý)`;
+      desc = `Em đã trả lời đúng ${ok}/${done} ý. Tiếp tục hoàn thành nốt các câu còn lại để xem xếp loại chính thức nhé!`;
+    } else if (done === TOTAL_ITEMS) {
+      if (score >= 9) { rank = '🌟 Xếp loại: XUẤT SẮC'; desc = 'Xuất sắc! Em đã nắm rất vững toàn bộ kiến thức Hóa học 12 học kì I.'; }
+      else if (score >= 8) { rank = '🏆 Xếp loại: GIỎI'; desc = 'Kết quả rất ấn tượng! Xem lại các câu sai nhỏ (nếu có) để đạt điểm tối đa nhé.'; }
+      else if (score >= 6.5) { rank = '👍 Xếp loại: KHÁ'; desc = 'Em nắm tốt kiến thức trọng tâm. Hãy bấm "Làm lại câu sai" để củng cố thêm!'; }
+      else if (score >= 5) { rank = '📚 Xếp loại: TRUNG BÌNH'; desc = 'Em nắm kiến thức cơ bản nhưng còn nhầm lẫn. Đọc kỹ giải thích và làm lại câu sai nhé!'; }
+      else { rank = '💪 Xếp loại: CẦN CỐ GẮNG'; desc = 'Đừng nản nhé! Hãy đọc phần Tóm tắt kiến thức và bấm "Làm lại câu sai" để ghi nhớ sâu hơn.'; }
+    }
+
+    document.getElementById('summary-root').innerHTML = `
+      <div class="sum-head">
+        <div>
+          <h2>📊 BẢNG TỔNG KẾT KẾT QUẢ ÔN TẬP – HÓA HỌC 12</h2>
+          <div class="sum-sub">Học sinh: ${esc(stuName)} • Lớp: ${esc(stuCls)}</div>
+        </div>
+        <div class="sum-score">Điểm hệ 10: <strong>${scoreStr} / 10</strong></div>
+      </div>
+      <div class="sum-body">
+        <div class="sum-grid">
+          <div class="sum-box"><div class="sum-box-lbl">Thời gian làm bài</div><div class="sum-box-val" style="color:#2563EB;">${fmtTime(elapsedSec)}</div></div>
+          <div class="sum-box"><div class="sum-box-lbl">Số ý đã làm</div><div class="sum-box-val">${done} / ${TOTAL_ITEMS}</div></div>
+          <div class="sum-box"><div class="sum-box-lbl" style="color:#059669;">Số ý đúng</div><div class="sum-box-val" style="color:#059669;">${ok}</div></div>
+          <div class="sum-box"><div class="sum-box-lbl" style="color:#DC2626;">Số ý sai</div><div class="sum-box-val" style="color:#DC2626;">${err}</div></div>
+        </div>
+        <div class="sum-rank">
+          <div>
+            <div style="font-size:16px;font-weight:800;">${rank}</div>
+            <div style="font-size:13.5px;color:#475569;margin-top:3px;">${desc}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-retry-big" id="btn-sum-retry" ${err === 0 ? 'disabled' : ''}>🔁 Làm lại câu sai (${err})</button>
+            <button type="button" class="btn btn-reset" id="btn-sum-reset">🔄 Làm lại từ đầu</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('btn-sum-retry').addEventListener('click', activateWrongRetry);
+    document.getElementById('btn-sum-reset').addEventListener('click', () => document.getElementById('modal-reset').classList.add('open'));
+  }
+
+  // =========================================================================
+  // 7. XỬ LÝ SỰ KIỆN TƯƠNG TÁC
+  // =========================================================================
+  document.getElementById('quiz-root').addEventListener('click', function (e) {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn || btn.disabled) return;
+    const act = btn.getAttribute('data-act');
+    const id = btn.getAttribute('data-id');
+
+    if (act === 'mcq') {
+      if (answers[id]) return;
+      const q = MCQS.find(x => x.id === id);
+      if (!q) return;
+      autoStartTimerIfNeeded();
+      const key = btn.getAttribute('data-key');
+      answers[id] = { choice: key, ok: key === q.ans };
+      render();
+    } else if (act === 'tf') {
+      if (answers[id]) return;
+      let sub = null;
+      for (let i = 0; i < TFS.length; i++) {
+        const found = TFS[i].items.find(x => x.id === id);
+        if (found) { sub = found; break; }
+      }
+      if (!sub) return;
+      autoStartTimerIfNeeded();
+      const val = btn.getAttribute('data-val') === 'true';
+      answers[id] = { choice: val, ok: val === sub.ans };
+      render();
+    } else if (act === 'toggle-exp') {
+      showExp[id] = !showExp[id];
+      render();
+    }
+  });
+
+  // Chuyển Tab
+  document.getElementById('tabs-bar').addEventListener('click', function (e) {
+    const b = e.target.closest('button[data-tab]');
+    if (!b) return;
+    filterWrong = false;
+    retryIds.clear();
+    curTab = b.getAttribute('data-tab');
+    render();
+  });
+
+  // Lọc & mở khóa câu làm sai
+  function activateWrongRetry() {
+    const wrongKeys = Object.keys(answers).filter(id => !answers[id].ok);
+    if (wrongKeys.length === 0) {
+      showToast('Tuyệt vời! Hiện chưa có câu làm sai nào.', '🎉');
+      return;
+    }
+    retryIds = new Set(wrongKeys);
+    wrongKeys.forEach(id => {
+      delete answers[id];
+      delete showExp[id];
+    });
+    filterWrong = true;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('Đã mở khóa ' + wrongKeys.length + ' câu/ý sai để em làm lại ngay!', '🔄');
+  }
+
+  function exitWrongFilter() {
+    filterWrong = false;
+    retryIds.clear();
+    render();
+  }
+
+  document.getElementById('btn-wrong-filter').addEventListener('click', activateWrongRetry);
+
+  // Hoán đổi đáp án cân bằng đều A, B, C, D trên 120 câu (30A - 30B - 30C - 30D) và tránh lặp > 3 câu liên tiếp
+  function shuffleMCQs() {
+    const keys = ['A', 'B', 'C', 'D'];
+    const n = MCQS.length;
+    const targets = [];
+    for (let i = 0; i < n; i++) targets.push(i % 4);
+
+    // Fisher-Yates mảng vị trí đích
+    for (let i = targets.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = targets[i]; targets[i] = targets[j]; targets[j] = tmp;
+    }
+
+    // Tránh lặp quá 3 chữ cái giống nhau liên tiếp
+    for (let i = 3; i < n; i++) {
+      if (targets[i] === targets[i - 1] && targets[i] === targets[i - 2] && targets[i] === targets[i - 3]) {
+        for (let k = i + 1; k < n; k++) {
+          if (targets[k] !== targets[i]) {
+            const tmp = targets[i]; targets[i] = targets[k]; targets[k] = tmp;
+            break;
+          }
+        }
+      }
+    }
+
+    MCQS.forEach((q, idx) => {
+      const targetPos = targets[idx];
+      const correctObj = q.opts.find(o => o.k === q.ans);
+      const wrongObjs = q.opts.filter(o => o.k !== q.ans);
+
+      // Xáo trộn 3 phương án nhiễu bằng Fisher-Yates
+      for (let i = wrongObjs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = wrongObjs[i]; wrongObjs[i] = wrongObjs[j]; wrongObjs[j] = tmp;
+      }
+
+      const placed = [];
+      let w = 0;
+      for (let p = 0; p < 4; p++) {
+        const item = (p === targetPos) ? correctObj : wrongObjs[w++];
+        placed.push({ k: keys[p], t: item.t });
+      }
+      q.opts = placed;
+      q.ans = keys[targetPos];
+    });
+  }
+
+  const modalShuffle = document.getElementById('modal-shuffle');
+  document.getElementById('btn-shuffle').addEventListener('click', function () {
+    const hasMCQ = MCQS.some(q => answers[q.id]);
+    if (hasMCQ) {
+      modalShuffle.classList.add('open');
+    } else {
+      shuffleMCQs();
+      render();
+      showToast('Đã hoán đổi cân bằng đều đáp án A, B, C, D cho 120 câu trắc nghiệm!', '🔀');
+    }
+  });
+  document.getElementById('cancel-shuffle').addEventListener('click', () => modalShuffle.classList.remove('open'));
+  document.getElementById('confirm-shuffle').addEventListener('click', function () {
+    MCQS.forEach(q => {
+      delete answers[q.id];
+      delete showExp[q.id];
+      retryIds.delete(q.id);
+    });
+    shuffleMCQs();
+    modalShuffle.classList.remove('open');
+    render();
+    showToast('Đã hoán đổi đáp án và làm mới phần trắc nghiệm!', '🔀');
+  });
+
+  // Làm lại từ đầu
+  const modalReset = document.getElementById('modal-reset');
+  document.getElementById('btn-reset').addEventListener('click', () => modalReset.classList.add('open'));
+  document.getElementById('cancel-reset').addEventListener('click', () => modalReset.classList.remove('open'));
+  document.getElementById('confirm-reset').addEventListener('click', function () {
+    answers = {};
+    showExp = {};
+    filterWrong = false;
+    retryIds.clear();
+    resetTimer();
+    modalReset.classList.remove('open');
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('Đã đặt lại toàn bộ phiếu ôn tập và đồng hồ!', '✨');
+  });
+
+  // Modal hết giờ
+  const modalTimeout = document.getElementById('modal-timeout');
+  document.getElementById('close-timeout').addEventListener('click', () => modalTimeout.classList.remove('open'));
+  document.getElementById('goto-summary').addEventListener('click', function () {
+    modalTimeout.classList.remove('open');
+    document.getElementById('summary-root').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  [modalShuffle, modalReset, modalTimeout].forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  // Điều khiển đồng hồ
+  document.getElementById('btn-timer-toggle').addEventListener('click', function () {
+    if (timerRunning) stopTimer(); else startTimer();
+  });
+
+  document.getElementById('btn-mode-up').addEventListener('click', function () {
+    timerMode = 'up';
+    this.classList.add('active');
+    document.getElementById('btn-mode-down').classList.remove('active');
+    document.getElementById('timer-presets').classList.remove('show');
+    updateTimerUI();
+  });
+
+  document.getElementById('btn-mode-down').addEventListener('click', function () {
+    timerMode = 'down';
+    this.classList.add('active');
+    document.getElementById('btn-mode-up').classList.remove('active');
+    document.getElementById('timer-presets').classList.add('show');
+    if (remainingSec <= 0) remainingSec = countdownTarget;
+    updateTimerUI();
+  });
+
+  document.getElementById('timer-presets').addEventListener('click', function (e) {
+    const b = e.target.closest('button[data-min]');
+    if (!b) return;
+    const mins = parseInt(b.getAttribute('data-min'), 10);
+    document.getElementById('custom-min').value = mins;
+    countdownTarget = mins * 60;
+    remainingSec = countdownTarget;
+    updateTimerUI();
+    showToast('Đã đặt đồng hồ đếm ngược ' + mins + ' phút!', '⏳');
+  });
+
+  document.getElementById('custom-min').addEventListener('change', function () {
+    let mins = parseInt(this.value, 10);
+    if (isNaN(mins) || mins < 1) mins = 1;
+    if (mins > 180) mins = 180;
+    this.value = mins;
+    countdownTarget = mins * 60;
+    remainingSec = countdownTarget;
+    updateTimerUI();
+  });
+
+  document.getElementById('stu-name').addEventListener('input', updateStatsAndSummary);
+  document.getElementById('stu-cls').addEventListener('input', updateStatsAndSummary);
+
+  // Khởi chạy
+  updateTimerUI();
+  render();
+});
+</script>
+</body>
+</html>
